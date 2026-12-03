@@ -4,8 +4,7 @@ import com.miniProjects.communityIssueReporter.Dtos.UserDtos.UserCreationRequest
 import com.miniProjects.communityIssueReporter.Dtos.UserDtos.UserCreationResponseDto;
 import com.miniProjects.communityIssueReporter.Dtos.login.loginRequestDto;
 import com.miniProjects.communityIssueReporter.Dtos.login.loginResponseDto;
-import com.miniProjects.communityIssueReporter.Services.UserCreationService;
-import com.miniProjects.communityIssueReporter.Services.loginService;
+import com.miniProjects.communityIssueReporter.Services.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,25 +16,26 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/auth")
 public class UserControllers {
-    private final UserCreationService UserCreationService;
+    private final UserService UserService;
 
-    public UserControllers(UserCreationService userCreationService) {
-        UserCreationService = userCreationService;
+    public UserControllers(UserService UserService, UserService userService) {
+        this.UserService = userService;
     }
 
     @PostMapping("/register")
     public ResponseEntity<UserCreationResponseDto> createUser(
             @Valid @RequestBody UserCreationRequestDto request
         ){
-    UserCreationResponseDto response = UserCreationService.register(request);
+    UserCreationResponseDto response = UserService.register(request);
     return ResponseEntity
             .status(HttpStatus.CREATED)
             .body(response);
 }
-@PostMapping("/login")
+    @PostMapping("/login")
     public ResponseEntity<loginResponseDto> login(@RequestBody loginRequestDto request){
+        loginResponseDto response = UserService.login(request);
         return ResponseEntity
                 .status(HttpStatus.OK)
-                .body(loginService.login(request);
-}
+                .body(response);
+    }
 }

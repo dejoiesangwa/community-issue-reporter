@@ -3,6 +3,8 @@ package com.miniProjects.communityIssueReporter.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -17,12 +19,23 @@ public class securityConfig {
         return new BCryptPasswordEncoder();
     }
     @Bean
+    public AuthenticationManager authenticationManager(
+            AuthenticationConfiguration configuration) throws Exception {
+        return configuration.getAuthenticationManager();
+    }
+
+
+    @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity Http) throws Exception{
          Http
                 .csrf(csrf -> csrf.disable())
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST,"/api/auth/register").permitAll()
-                        .anyRequest().authenticated()
+                 .authorizeHttpRequests(auth -> auth
+                         .requestMatchers(
+                                 HttpMethod.POST,
+                                 "/api/auth/login",
+                                 "/api/auth/register"
+                         ).permitAll()
+                         .anyRequest().authenticated()
                 )
          ;
         return Http.build();

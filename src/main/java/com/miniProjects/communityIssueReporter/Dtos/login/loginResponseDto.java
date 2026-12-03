@@ -1,4 +1,6 @@
 package com.miniProjects.communityIssueReporter.Dtos.login;
 
-public record loginResponseDto() {
+public record loginResponseDto(
+        String token
+) {
 }
