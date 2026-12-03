@@ -2,11 +2,12 @@ package com.miniProjects.communityIssueReporter.Dtos.UserDtos;
 
 import com.miniProjects.communityIssueReporter.enums.role;
 
-public record UserResponseDto(
+public record UserCreationResponseDto(
         long id,
         String firstName,
         String lastName,
-        String email
+        String email,
+        role UserRole
 
 ) {
 }
