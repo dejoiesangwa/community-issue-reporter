@@ -2,6 +2,7 @@ package com.miniProjects.communityIssueReporter.Controllers;
 
 import com.miniProjects.communityIssueReporter.Dtos.UserDtos.UserRequestDto;
 import com.miniProjects.communityIssueReporter.Dtos.UserDtos.UserResponseDto;
+import com.miniProjects.communityIssueReporter.Dtos.login.UserLoginRequestDto;
 import com.miniProjects.communityIssueReporter.Services.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -29,4 +30,5 @@ public class UserControllers {
             .status(HttpStatus.CREATED)
             .body(response);
 }
+
 }

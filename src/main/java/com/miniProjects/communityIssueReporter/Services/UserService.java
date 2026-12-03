@@ -4,6 +4,7 @@ import com.miniProjects.communityIssueReporter.Dtos.UserDtos.UserRequestDto;
 import com.miniProjects.communityIssueReporter.Dtos.UserDtos.UserResponseDto;
 import com.miniProjects.communityIssueReporter.Entities.User;
 import com.miniProjects.communityIssueReporter.Repositories.UserRepository;
+import com.miniProjects.communityIssueReporter.enums.role;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -19,6 +20,7 @@ public class UserService {
     public UserResponseDto register(UserRequestDto UserRequestDto){
         User User = new User();
         User.setFirstName(UserRequestDto.firstName());
+        User.setUserRole(role.CITIZEN);
         User.setLastName(UserRequestDto.lastName());
         User.setEmail(UserRequestDto.email());
         User.setPassword(
