@@ -62,7 +62,7 @@ public class User {
         this.email = email;
     }
 
-    public role getUserRole() {
+    public role getRole() {
         return userRole;
     }
 
@@ -71,7 +71,7 @@ public class User {
     }
 
     public void setPassword(String password){
-        password = password;
+        this.password = password;
     }
 
     public String getPassword(){

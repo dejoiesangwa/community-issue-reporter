@@ -35,14 +35,14 @@ public class UserService {
         User User = new User();
         User.setFirstName(UserCreationRequestDto.firstName());
         User.setLastName(UserCreationRequestDto.lastName());
-        User.setEmail(UserCreationRequestDto.email());
+        User.setEmail(email);
         User.setPassword(
                 passwordEncoder.encode(UserCreationRequestDto.password())
         );
         User.setUserRole(role.CITIZEN);
         UserRepository.save(User);
         return new UserCreationResponseDto(
-                User.getId(), User.getFirstName(),User.getLastName(),User.getEmail(),User.getUserRole());
+                User.getId(), User.getFirstName(),User.getLastName(),User.getEmail(),User.getRole());
     }
 
     public loginResponseDto login(loginRequestDto request){
@@ -50,11 +50,11 @@ public class UserService {
         User User = new User();
         User.setEmail(email);
         User.setPassword(request.password());
-        Authentication authentication = authManager.authenticate(new UsernamePasswordAuthenticationToken(User.getEmail(),User.getPassword()));
+        Authentication authentication = authManager.authenticate(new UsernamePasswordAuthenticationToken(email,User.getPassword()));
 
-        if(authentication.isAuthenticated()){
+        if(!authentication.isAuthenticated()){
             return new loginResponseDto(jwtService.generateToken());
         }
-        return new loginResponseDto("jwtService.generateToken()");
+        return new loginResponseDto(jwtService.generateToken());
     }
 }
