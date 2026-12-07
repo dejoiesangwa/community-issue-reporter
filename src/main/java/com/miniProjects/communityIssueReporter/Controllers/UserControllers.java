@@ -4,7 +4,7 @@ import com.miniProjects.communityIssueReporter.Dtos.UserDtos.UserCreationRequest
 import com.miniProjects.communityIssueReporter.Dtos.UserDtos.UserCreationResponseDto;
 import com.miniProjects.communityIssueReporter.Dtos.login.loginRequestDto;
 import com.miniProjects.communityIssueReporter.Dtos.login.loginResponseDto;
-import com.miniProjects.communityIssueReporter.Services.UserService;
+import com.miniProjects.communityIssueReporter.Services.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,9 +16,9 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/auth")
 public class UserControllers {
-    private final UserService UserService;
+    private final AuthService UserService;
 
-    public UserControllers(UserService UserService, UserService userService) {
+    public UserControllers(AuthService UserService, AuthService userService) {
         this.UserService = userService;
     }
 

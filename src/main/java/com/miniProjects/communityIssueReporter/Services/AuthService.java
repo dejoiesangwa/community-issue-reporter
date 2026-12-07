@@ -2,27 +2,29 @@ package com.miniProjects.communityIssueReporter.Services;
 
 import com.miniProjects.communityIssueReporter.Dtos.UserDtos.UserCreationRequestDto;
 import com.miniProjects.communityIssueReporter.Dtos.UserDtos.UserCreationResponseDto;
+import com.miniProjects.communityIssueReporter.Dtos.UserResponseDto;
 import com.miniProjects.communityIssueReporter.Dtos.login.loginRequestDto;
 import com.miniProjects.communityIssueReporter.Dtos.login.loginResponseDto;
 import com.miniProjects.communityIssueReporter.Entities.User;
 import com.miniProjects.communityIssueReporter.Exceptions.UserAlreadyExists;
-import com.miniProjects.communityIssueReporter.Exceptions.invalidCredentials;
 import com.miniProjects.communityIssueReporter.Repositories.UserRepository;
 import com.miniProjects.communityIssueReporter.enums.role;
-import org.springframework.context.annotation.Bean;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
-public class UserService {
+public class AuthService {
+    private final JwtService JwtService;
     private final UserRepository UserRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authManager;
 
-    public UserService(UserRepository UserRepository,PasswordEncoder passwordEncoder,AuthenticationManager authManager) {
+    public AuthService(JwtService JwtService,UserRepository UserRepository, PasswordEncoder passwordEncoder, AuthenticationManager authManager) {
+        this.JwtService = JwtService;
         this.UserRepository = UserRepository;
         this.passwordEncoder = passwordEncoder;
         this.authManager = authManager;
@@ -47,14 +49,19 @@ public class UserService {
 
     public loginResponseDto login(loginRequestDto request){
         String email = request.email().trim().toLowerCase();
-        User User = new User();
-        User.setEmail(email);
-        User.setPassword(request.password());
-        Authentication authentication = authManager.authenticate(new UsernamePasswordAuthenticationToken(email,User.getPassword()));
-
-        if(!authentication.isAuthenticated()){
-            return new loginResponseDto(jwtService.generateToken());
-        }
-        return new loginResponseDto(jwtService.generateToken());
+        Authentication authentication = authManager.authenticate(new UsernamePasswordAuthenticationToken(email,request.password()));
+        User user = UserRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new UsernameNotFoundException("User not found"));
+        return new loginResponseDto(
+                JwtService.generateToken(user),
+                "Bearer",
+                new UserResponseDto(
+                        user.getId(),
+                        user.getFirstName(),
+                        user.getLastName(),
+                        user.getEmail(),
+                        user.getRole()
+                ));
     }
 }
