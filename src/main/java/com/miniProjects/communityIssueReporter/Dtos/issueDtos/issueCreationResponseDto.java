@@ -6,14 +6,13 @@ import com.miniProjects.communityIssueReporter.enums.issueStatus;
 
 import java.time.LocalDate;
 
-public record issueResponseDto(
+public record issueCreationResponseDto(
         long id,
-        User citizen,
+        User User,
+        String title,
         String description,
         String location,
         LocalDate dateReported,
-        category category,
-        issueStatus status,
-        User staff
+        issueStatus status
 ) {
 }

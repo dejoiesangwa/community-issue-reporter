@@ -12,16 +12,16 @@ public class issue {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private long id;
     @ManyToOne(optional = false)
-    @JoinColumn(name = "citizen_id",nullable = false)
-    private User citizen;
+    @JoinColumn(name = "User_id",nullable = false)
+    private User User;
     @Column(nullable = false)
     private String title;
     @Column(nullable = false)
     private String description;
     @Column(nullable = false)
     private LocalDate dateReported;
-    @ManyToOne(optional = false)
-    @JoinColumn(name="category_id",nullable = false)
+    @ManyToOne(optional = true)
+    @JoinColumn(name="category_id")
     private category category;
     @Column(nullable = false)
     private String location;
@@ -34,13 +34,16 @@ public class issue {
     public issue() {
     }
 
-    public issue(String title, User citizen, String description, String location, category category, LocalDate dateReported) {
+    public issue(String title, User User, String description, String location, category category, LocalDate dateReported) {
         this.title = title;
-        this.citizen = citizen;
+        this.User = User;
         this.description = description;
         this.category=category;
         this.location = location;
         this.dateReported =dateReported;
+    }
+
+    private void U() {
     }
 
     public long getId() {
@@ -100,12 +103,12 @@ public class issue {
     }
 
 
-    public User getCitizen() {
-        return citizen;
+    public User getUser() {
+        return User;
     }
 
-    public void setCitizen(User citizen) {
-        this.citizen = citizen;
+    public void setUser(User User) {
+        this.User = User;
     }
 
     public category getCategory() {
