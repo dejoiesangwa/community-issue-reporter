@@ -17,9 +17,11 @@ import java.time.LocalDate;
 @Service
 public class issueService {
     private final UserRepository UserRepository;
+    private final issueRepository issueRepository;
 
-    public issueService(UserRepository UserRepository) {
+    public issueService(UserRepository UserRepository,issueRepository issueRepository) {
         this.UserRepository = UserRepository;
+        this.issueRepository = issueRepository;
     }
 
     public issueCreationResponseDto create(issueCreationRequestDto request) {
