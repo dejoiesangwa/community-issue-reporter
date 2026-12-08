@@ -52,6 +52,10 @@ public class securityConfig {
                          ).permitAll()
                          .anyRequest().authenticated()
                 )
+             .addFilterBefore(
+                  jwtAuthenticationFilter,
+                  UsernamePasswordAuthenticationFilter.class
+)
          ;
         return Http.build();
     }
