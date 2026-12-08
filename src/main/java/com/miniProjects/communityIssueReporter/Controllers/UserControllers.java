@@ -42,13 +42,4 @@ public class UserControllers {
                 .status(HttpStatus.OK)
                 .body(response);
     }
-    @PostMapping("/issues")
-    public ResponseEntity<issueCreationResponseDto> issueCreation(
-            @RequestBody issueCreationRequestDto request
-    ){
-        issueCreationResponseDto response =  issueService.create(request);
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(response);
-    }
 }
