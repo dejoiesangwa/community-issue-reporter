@@ -4,6 +4,7 @@ import com.miniProjects.communityIssueReporter.Entities.User;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import io.jsonwebtoken.Claims;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -23,6 +24,18 @@ public class JwtService {
 
             return Keys.hmacShaKeyFor(keyBytes);
         }
+    private Claims extractAllClaims(String token) {
+
+    return Jwts.parser()
+            .verifyWith(getSigningKey())
+            .build()
+            .parseSignedClaims(token)
+            .getPayload();
+}
+    public String extractEmail(String token) {
+
+    return extractAllClaims(token).getSubject();
+}
         public  String generateToken(User user) {
 
             return Jwts.builder()
