@@ -20,4 +20,16 @@ public class globalExceptionHandler {
                .status(HttpStatus.UNAUTHORIZED)
                .body(ex.getMessage());
     }
+    @ExceptionHandler(categoryDoesntExists.class)
+    public ResponseEntity<String> handlerInvalidCredentials(categoryDoesntExists ex){
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(ex.getMessage());
+    }
+    @ExceptionHandler(categoryAlreadyExists.class)
+    public ResponseEntity<String> handlerInvalidCredentials(categoryAlreadyExists ex){
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(ex.getMessage());
+    }
 }

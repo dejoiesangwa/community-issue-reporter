@@ -1,4 +1,4 @@
-package com.miniProjects.communityIssueReporter.Security;
+package com.miniProjects.communityIssueReporter.config;
 
 import com.miniProjects.communityIssueReporter.Services.JwtService;
 import com.miniProjects.communityIssueReporter.Services.CustomUserDetailService;

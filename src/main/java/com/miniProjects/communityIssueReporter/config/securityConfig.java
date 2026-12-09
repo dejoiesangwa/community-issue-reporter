@@ -1,6 +1,7 @@
 package com.miniProjects.communityIssueReporter.config;
 
 import com.miniProjects.communityIssueReporter.Services.CustomUserDetailService;
+import com.miniProjects.communityIssueReporter.Services.JwtService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -10,9 +11,11 @@ import org.springframework.security.authentication.dao.DaoAuthenticationProvider
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 @EnableWebSecurity
@@ -40,23 +43,48 @@ public class securityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity Http,
-             AuthenticationProvider AuthenticationProvider) throws Exception{
-         Http
+            AuthenticationProvider AuthenticationProvider,
+            JwtService jwtService,
+            CustomUserDetailService userDetailsService
+    ) throws Exception {
+
+        JwtAuthenticationFilter jwtAuthenticationFilter =
+                new JwtAuthenticationFilter(
+                        jwtService,
+                        userDetailsService
+                );
+
+        Http
                 .csrf(csrf -> csrf.disable())
-                 .authenticationProvider(AuthenticationProvider)
-                 .authorizeHttpRequests(auth -> auth
-                         .requestMatchers(
-                                 HttpMethod.POST,
-                                 "/api/auth/login",
-                                 "/api/auth/register"
-                         ).permitAll()
-                         .anyRequest().authenticated()
+
+                .authenticationProvider(AuthenticationProvider)
+
+                .sessionManagement(session -> session
+                        .sessionCreationPolicy(
+                                SessionCreationPolicy.STATELESS
+                        )
                 )
-             .addFilterBefore(
-                  jwtAuthenticationFilter,
-                  UsernamePasswordAuthenticationFilter.class
-)
-         ;
+
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/auth/login",
+                                "/api/auth/register",
+                                "/api/category"
+                        ).permitAll()
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/categories"
+                        ).permitAll()
+
+                        .anyRequest().authenticated()
+                )
+
+                .addFilterBefore(
+                        jwtAuthenticationFilter,
+                        UsernamePasswordAuthenticationFilter.class
+                );
+
         return Http.build();
     }
 

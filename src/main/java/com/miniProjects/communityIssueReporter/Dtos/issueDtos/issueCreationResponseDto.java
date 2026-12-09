@@ -10,6 +10,7 @@ public record issueCreationResponseDto(
         long id,
         User User,
         String title,
+        category category,
         String description,
         String location,
         LocalDate dateReported,

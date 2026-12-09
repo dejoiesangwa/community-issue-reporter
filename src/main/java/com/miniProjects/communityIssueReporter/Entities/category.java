@@ -11,6 +11,7 @@ public class category {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private long id;
+    @Column(unique = true)
     private String title;
     private String description;
 
@@ -34,7 +35,7 @@ public class category {
         return title;
     }
 
-    public void setTitle(String tittle) {
+    public void setTitle(String title) {
         this.title = title;
     }
 

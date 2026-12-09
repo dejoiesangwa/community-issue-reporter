@@ -1,6 +1,6 @@
-package com.miniProjects.communityIssueReporter.Dtos.categoryDto;
+package com.miniProjects.communityIssueReporter.Dtos.categoryDto.creation;
 
-public record categoryResponseDto(
+public record categoryCreationResponseDto(
          long id,
          String title,
          String description
