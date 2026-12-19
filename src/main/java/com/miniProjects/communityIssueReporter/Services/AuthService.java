@@ -9,6 +9,7 @@ import com.miniProjects.communityIssueReporter.Entities.User;
 import com.miniProjects.communityIssueReporter.Exceptions.UserAlreadyExists;
 import com.miniProjects.communityIssueReporter.Repositories.UserRepository;
 import com.miniProjects.communityIssueReporter.enums.role;
+import jakarta.validation.Valid;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -63,5 +64,23 @@ public class AuthService {
                         user.getEmail(),
                         user.getRole()
                 ));
+    }
+
+    public UserCreationResponseDto registerStaff(@Valid UserCreationRequestDto request) {
+        String email = request.email().trim().toLowerCase();
+        if(UserRepository.existsByEmail(email)){
+            throw new UserAlreadyExists("The user already exists");
+        }
+        User User = new User();
+        User.setFirstName(request.firstName());
+        User.setLastName(request.lastName());
+        User.setEmail(email);
+        User.setPassword(
+                passwordEncoder.encode(request.password())
+        );
+        User.setUserRole(role.STAFF);
+        UserRepository.save(User);
+        return new UserCreationResponseDto(
+                User.getId(), User.getFirstName(),User.getLastName(),User.getEmail(),User.getRole());
     }
 }

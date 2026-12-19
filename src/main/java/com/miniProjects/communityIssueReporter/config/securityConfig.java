@@ -70,6 +70,7 @@ public class securityConfig {
                                 HttpMethod.POST,
                                 "/api/auth/login",
                                 "/api/auth/register",
+                                "/api/auth/register-staff",
                                 "/api/category"
                         ).permitAll()
                         .requestMatchers(
