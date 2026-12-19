@@ -2,6 +2,8 @@ package com.miniProjects.communityIssueReporter.Controllers;
 
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.issueCreationRequestDto;
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.issueCreationResponseDto;
+import com.miniProjects.communityIssueReporter.Dtos.issueDtos.update.issueUpdateRequestDto;
+import com.miniProjects.communityIssueReporter.Dtos.issueDtos.update.issueUpdateResponseDto;
 import com.miniProjects.communityIssueReporter.Entities.issue;
 import com.miniProjects.communityIssueReporter.Services.issueService;
 import org.springframework.http.HttpStatus;
@@ -51,5 +53,15 @@ public class issueControllers {
         return ResponseEntity
                 .status(HttpStatus.GONE)
                 .body("issue deleted");
+    }
+    @PutMapping("/issue/{id}")
+    public ResponseEntity<issueUpdateResponseDto> updateIssue(
+            @PathVariable long id,
+            @RequestBody issueUpdateRequestDto request
+    ){
+        issueUpdateResponseDto response = issueService.update(id,request);
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(response);
     }
 }

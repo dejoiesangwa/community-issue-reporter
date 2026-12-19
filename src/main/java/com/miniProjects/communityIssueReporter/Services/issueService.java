@@ -2,6 +2,8 @@ package com.miniProjects.communityIssueReporter.Services;
 
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.issueCreationRequestDto;
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.issueCreationResponseDto;
+import com.miniProjects.communityIssueReporter.Dtos.issueDtos.update.issueUpdateRequestDto;
+import com.miniProjects.communityIssueReporter.Dtos.issueDtos.update.issueUpdateResponseDto;
 import com.miniProjects.communityIssueReporter.Entities.User;
 import com.miniProjects.communityIssueReporter.Entities.category;
 import com.miniProjects.communityIssueReporter.Entities.issue;
@@ -101,5 +103,25 @@ public class issueService {
                         .orElseThrow(
                                 ()-> new issueNotFound("issue doen't exist"));
         issueRepository.delete(issue);
+    }
+
+    public issueUpdateResponseDto update(long id, issueUpdateRequestDto request) {
+        issue issue = issueRepository.findById(id).
+                orElseThrow(()-> new issueNotFound("issue not found"));
+
+        issue.setTitle(request.title());
+        issue.setDescription(request.description());
+        issue.setLocation(request.location());
+        return new issueUpdateResponseDto(
+                issue.getId(),
+                issue.getUser(),
+                issue.getTitle(),
+                issue.getCategory(),
+                issue.getDescription(),
+                issue.getLocation(),
+                issue.getDateReported(),
+                issue.getStatus()
+        );
+
     }
 }
