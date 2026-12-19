@@ -28,11 +28,28 @@ public class issueControllers {
               .body(response);
     }
     @GetMapping("/issues")
-    public ResponseEntity<List<issue>> issueCreation(){
+    public ResponseEntity<List<issueCreationResponseDto>> issueCreation(){
 
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(issueService.getAllIssues());
     }
-    
+    @GetMapping("issues/{id}")
+    public ResponseEntity<issueCreationResponseDto> getIssue(
+            @PathVariable long id
+    ) {
+        issueCreationResponseDto response = issueService.getIssueById(id);
+        return ResponseEntity
+                .status(HttpStatus.FOUND)
+                .body(response);
+    }
+    @DeleteMapping("/issue/{id}")
+    public ResponseEntity<String> DeleteIssue(
+            @PathVariable long id
+    ){
+        issueService.deleteById(id);
+        return ResponseEntity
+                .status(HttpStatus.GONE)
+                .body("issue deleted");
+    }
 }

@@ -74,8 +74,17 @@ public class securityConfig {
                         ).permitAll()
                         .requestMatchers(
                                 HttpMethod.GET,
-                                "/api/categories"
+                                "/api/categories",
+                                "/api/issues",
+                                "/api/issues/{id}",
+                                "/api/users"
                         ).permitAll()
+                        .requestMatchers(
+                                HttpMethod.DELETE,
+                                "/api/issue/{id}",
+                                "/api/category/{id}"
+                        )
+                        .permitAll()
 
                         .anyRequest().authenticated()
                 )

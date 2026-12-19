@@ -32,4 +32,16 @@ public class globalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(ex.getMessage());
     }
+    @ExceptionHandler(issueNotFound.class)
+    public ResponseEntity<String> handlerIssueNotFound(issueNotFound ex){
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(ex.getMessage());
+    }
+    @ExceptionHandler(categoryAlreadyInUse.class)
+    public ResponseEntity<String> handlerCategoryAlreadyInUse(categoryDoesntExists ex){
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(ex.getMessage());
+    }
 }

@@ -6,6 +6,7 @@ import com.miniProjects.communityIssueReporter.Entities.User;
 import com.miniProjects.communityIssueReporter.Entities.category;
 import com.miniProjects.communityIssueReporter.Entities.issue;
 import com.miniProjects.communityIssueReporter.Exceptions.categoryAlreadyExists;
+import com.miniProjects.communityIssueReporter.Exceptions.issueNotFound;
 import com.miniProjects.communityIssueReporter.Repositories.UserRepository;
 import com.miniProjects.communityIssueReporter.Repositories.categoryRepository;
 import com.miniProjects.communityIssueReporter.Repositories.issueRepository;
@@ -13,9 +14,12 @@ import com.miniProjects.communityIssueReporter.enums.issueStatus;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+import com.miniProjects.communityIssueReporter.Entities.issue;
 
 import java.time.LocalDate;
 import java.util.List;
+
+import static java.util.Arrays.stream;
 
 @Service
 public class issueService {
@@ -61,7 +65,41 @@ public class issueService {
                 savedIssue.getStatus()
         );
     }
-    public List<issue> getAllIssues(){
-        return issueRepository.findAll();
+    public List<issueCreationResponseDto> getAllIssues(){
+        return issueRepository.findAll()
+        .stream()
+                .map(issue -> new issueCreationResponseDto(
+                        issue.getId(),
+                        issue.getUser(),
+                        issue.getTitle(),
+                        issue.getCategory(),
+                        issue.getDescription(),
+                        issue.getLocation(),
+                        issue.getDateReported(),
+                        issue.getStatus()
+                ))
+                        .toList();
+    }
+
+    public issueCreationResponseDto getIssueById(long id) {
+        issue issue = issueRepository.findById(id).
+                orElseThrow(()-> new issueNotFound("issue not found"));
+                return new issueCreationResponseDto(
+                        issue.getId(),
+                        issue.getUser(),
+                        issue.getTitle(),
+                        issue.getCategory(),
+                        issue.getDescription(),
+                        issue.getLocation(),
+                        issue.getDateReported(),
+                        issue.getStatus()
+                );
+    }
+
+    public void deleteById(long id) {
+        issue issue = issueRepository.findById(id)
+                        .orElseThrow(
+                                ()-> new issueNotFound("issue doen't exist"));
+        issueRepository.delete(issue);
     }
 }

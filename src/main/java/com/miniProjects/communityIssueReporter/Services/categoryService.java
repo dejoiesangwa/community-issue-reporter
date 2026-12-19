@@ -4,7 +4,10 @@ import com.miniProjects.communityIssueReporter.Dtos.categoryDto.creation.categor
 import com.miniProjects.communityIssueReporter.Dtos.categoryDto.creation.categoryCreationResponseDto;
 import com.miniProjects.communityIssueReporter.Entities.category;
 import com.miniProjects.communityIssueReporter.Exceptions.categoryAlreadyExists;
+import com.miniProjects.communityIssueReporter.Exceptions.categoryAlreadyInUse;
+import com.miniProjects.communityIssueReporter.Exceptions.categoryDoesntExists;
 import com.miniProjects.communityIssueReporter.Repositories.categoryRepository;
+import com.miniProjects.communityIssueReporter.Repositories.issueRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,9 +15,11 @@ import java.util.List;
 @Service
 public class categoryService {
     private final categoryRepository categoryRepository;
+    private final issueRepository issueRepository;
 
-    public categoryService(categoryRepository categoryRepository) {
+    public categoryService(categoryRepository categoryRepository,issueRepository issueRepository) {
         this.categoryRepository = categoryRepository;
+        this.issueRepository = issueRepository;
     }
 
     public categoryCreationResponseDto create(categoryCreationRequestDto request) {
@@ -33,7 +38,19 @@ public class categoryService {
         );
     }
 
-    public List<category> getAllIssues() {
+    public List<category> getAllCategories() {
         return categoryRepository.findAll();
+    }
+
+    public void deleteById(long id) {
+        category category = categoryRepository.findById(id)
+                .orElseThrow(()-> new categoryDoesntExists("category not found"));
+        if (issueRepository.existsByCategory_Id(id)) {
+            throw new categoryAlreadyInUse(
+                    "Cannot delete category because it has associated issues"
+            );
+        }
+
+        categoryRepository.delete(category);
     }
 }

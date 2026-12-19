@@ -35,6 +35,15 @@ public class categoryControllers {
 
         return ResponseEntity
                 .status(HttpStatus.OK)
-                .body(categoryService.getAllIssues());
+                .body(categoryService.getAllCategories());
+    }
+    @DeleteMapping("/category/{id}")
+    public ResponseEntity<String> DeleteCategory(
+            @PathVariable long id
+    ){
+        categoryService.deleteById(id);
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body("issue deleted");
     }
 }
