@@ -91,6 +91,11 @@ public class securityConfig {
                                 HttpMethod.DELETE,
                                 "/api/issues/{id}/assign"
                         ).hasRole("ADMIN")
+                        .requestMatchers(
+                                HttpMethod.PATCH,
+                                "/api/issues/{id}/status"
+                        )
+                        .hasRole("STAFF")
                         .anyRequest().authenticated()
                 )
 

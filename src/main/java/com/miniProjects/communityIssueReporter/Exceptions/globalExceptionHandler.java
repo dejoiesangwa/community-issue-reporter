@@ -44,4 +44,10 @@ public class globalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(ex.getMessage());
     }
+    @ExceptionHandler(NotAssignedToIssue.class)
+    public ResponseEntity<String> handlerNotAssignedToIssue(NotAssignedToIssue ex){
+        return ResponseEntity
+                .status(HttpStatus.FORBIDDEN)
+                .body(ex.getMessage());
+    }
 }

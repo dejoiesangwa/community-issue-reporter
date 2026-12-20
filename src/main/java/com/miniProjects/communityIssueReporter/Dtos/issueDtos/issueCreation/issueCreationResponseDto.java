@@ -14,6 +14,7 @@ public record issueCreationResponseDto(
         String description,
         String location,
         LocalDate dateReported,
-        issueStatus status
+        issueStatus status,
+        User staff
 ) {
 }

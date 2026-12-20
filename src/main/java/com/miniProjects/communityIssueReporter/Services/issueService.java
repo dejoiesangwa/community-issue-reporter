@@ -4,11 +4,14 @@ import com.miniProjects.communityIssueReporter.Dtos.issueDtos.AssignDtos.issueAs
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.AssignDtos.issueAssignResponseDto;
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.issueCreation.issueCreationRequestDto;
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.issueCreation.issueCreationResponseDto;
+import com.miniProjects.communityIssueReporter.Dtos.issueDtos.statusDtos.issueStatusRequestDto;
+import com.miniProjects.communityIssueReporter.Dtos.issueDtos.statusDtos.issueStatusResponseDto;
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.update.issueUpdateRequestDto;
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.update.issueUpdateResponseDto;
 import com.miniProjects.communityIssueReporter.Entities.User;
 import com.miniProjects.communityIssueReporter.Entities.category;
 import com.miniProjects.communityIssueReporter.Entities.issue;
+import com.miniProjects.communityIssueReporter.Exceptions.NotAssignedToIssue;
 import com.miniProjects.communityIssueReporter.Exceptions.UserNotFound;
 import com.miniProjects.communityIssueReporter.Exceptions.categoryAlreadyExists;
 import com.miniProjects.communityIssueReporter.Exceptions.issueNotFound;
@@ -16,16 +19,21 @@ import com.miniProjects.communityIssueReporter.Repositories.UserRepository;
 import com.miniProjects.communityIssueReporter.Repositories.categoryRepository;
 import com.miniProjects.communityIssueReporter.Repositories.issueRepository;
 import com.miniProjects.communityIssueReporter.enums.issueStatus;
+import jakarta.transaction.Transactional;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+import java.nio.channels.AcceptPendingException;
 import java.time.LocalDate;
 import java.util.List;
 
-import static java.util.Arrays.stream;
+
 
 @Service
+@Transactional
 public class issueService {
     private final UserRepository UserRepository;
     private final categoryRepository categoryRepository;
@@ -66,7 +74,8 @@ public class issueService {
                 savedIssue.getDescription(),
                 savedIssue.getLocation(),
                 savedIssue.getDateReported(),
-                savedIssue.getStatus()
+                savedIssue.getStatus(),
+                savedIssue.getStaff()
         );
     }
     public List<issueCreationResponseDto> getAllIssues(){
@@ -80,7 +89,8 @@ public class issueService {
                         issue.getDescription(),
                         issue.getLocation(),
                         issue.getDateReported(),
-                        issue.getStatus()
+                        issue.getStatus(),
+                        issue.getStaff()
                 ))
                         .toList();
     }
@@ -96,7 +106,8 @@ public class issueService {
                         issue.getDescription(),
                         issue.getLocation(),
                         issue.getDateReported(),
-                        issue.getStatus()
+                        issue.getStatus(),
+                        issue.getStaff()
                 );
     }
 
@@ -133,7 +144,40 @@ public class issueService {
         User staff = UserRepository.findById(request.staff_id()).
                 orElseThrow(()-> new UserNotFound("USER not found"));
         issue.setStaff(staff);
+        issue.setStatus(issueStatus.ASSIGNED);
         return new issueAssignResponseDto(
+                issue.getId(),
+                issue.getUser(),
+                issue.getTitle(),
+                issue.getCategory(),
+                issue.getDescription(),
+                issue.getLocation(),
+                issue.getDateReported(),
+                issue.getStatus(),
+                issue.getStaff()
+        );
+    }
+
+    public issueStatusResponseDto update_status(long id, issueStatusRequestDto request) {
+        issue issue = issueRepository.findById(id)
+                .orElseThrow(()-> new issueNotFound("issue not found"));
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if(authentication == null ||
+                !authentication.isAuthenticated() ||
+                authentication instanceof AnonymousAuthenticationToken){
+            throw new AcceptPendingException();
+        }
+        String email = authentication.getName();
+
+        User User = UserRepository.findByEmail(email)
+                .orElseThrow(()-> new UserNotFound("user not found"));
+
+        if(issue.getStaff() == null || issue.getStaff().getId() != User.getId()){
+            throw new NotAssignedToIssue("You are not assigned to this issue therefore you cant work on it");
+        }
+        issue.setStatus(request.status());
+        return new issueStatusResponseDto(
                 issue.getId(),
                 issue.getUser(),
                 issue.getTitle(),

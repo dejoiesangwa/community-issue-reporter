@@ -4,6 +4,8 @@ import com.miniProjects.communityIssueReporter.Dtos.issueDtos.AssignDtos.issueAs
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.AssignDtos.issueAssignResponseDto;
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.issueCreation.issueCreationRequestDto;
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.issueCreation.issueCreationResponseDto;
+import com.miniProjects.communityIssueReporter.Dtos.issueDtos.statusDtos.issueStatusRequestDto;
+import com.miniProjects.communityIssueReporter.Dtos.issueDtos.statusDtos.issueStatusResponseDto;
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.update.issueUpdateRequestDto;
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.update.issueUpdateResponseDto;
 import com.miniProjects.communityIssueReporter.Services.issueService;
@@ -74,5 +76,15 @@ public class issueControllers {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(response);
+    }
+    @PatchMapping("/issues/{id}/status")
+    public ResponseEntity<issueStatusResponseDto> change_status(
+            @PathVariable long id,
+            @RequestBody issueStatusRequestDto request
+    ){
+       issueStatusResponseDto response = issueService.update_status(id,request);
+       return ResponseEntity
+               .status(HttpStatus.OK)
+               .body(response);
     }
 }
