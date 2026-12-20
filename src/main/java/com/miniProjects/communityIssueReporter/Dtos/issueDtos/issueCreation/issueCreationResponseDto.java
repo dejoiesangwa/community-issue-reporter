@@ -16,6 +16,6 @@ public record issueCreationResponseDto(
         String location,
         LocalDate dateReported,
         issueStatus status,
-        User staff
+        UserResponseDto staff
 ) {
 }

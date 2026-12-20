@@ -47,10 +47,13 @@ public class issueService {
     }
 
     public issueCreationResponseDto create(issueCreationRequestDto request) {
-        String email = SecurityContextHolder
-                .getContext()
-                .getAuthentication()
-                .getName();
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if(authentication == null ||
+                !authentication.isAuthenticated() ||
+                authentication instanceof AnonymousAuthenticationToken){
+            throw new AcceptPendingException();
+        }
+        String email = authentication.getName();
         category category = categoryRepository.findById(request.categoryId())
                 .orElseThrow(() ->
                         new categoryAlreadyExists("category not found"));
@@ -82,7 +85,13 @@ public class issueService {
                 savedIssue.getLocation(),
                 savedIssue.getDateReported(),
                 savedIssue.getStatus(),
-                savedIssue.getStaff()
+                new UserResponseDto(
+                        savedIssue.getUser().getId(),
+                        savedIssue.getUser().getFirstName(),
+                        savedIssue.getUser().getLastName(),
+                        savedIssue.getUser().getEmail(),
+                        savedIssue.getUser().getRole()
+                )
         );
     }
     public List<issueCreationResponseDto> getAllIssues(){
@@ -103,7 +112,13 @@ public class issueService {
                         issue.getLocation(),
                         issue.getDateReported(),
                         issue.getStatus(),
-                        issue.getStaff()
+                        new UserResponseDto(
+                                issue.getUser().getId(),
+                                issue.getUser().getFirstName(),
+                                issue.getUser().getLastName(),
+                                issue.getUser().getEmail(),
+                                issue.getUser().getRole()
+                        )
                 ))
                         .toList();
     }
@@ -126,7 +141,13 @@ public class issueService {
                         issue.getLocation(),
                         issue.getDateReported(),
                         issue.getStatus(),
-                        issue.getStaff()
+                        new UserResponseDto(
+                                issue.getUser().getId(),
+                                issue.getUser().getFirstName(),
+                                issue.getUser().getLastName(),
+                                issue.getUser().getEmail(),
+                                issue.getUser().getRole()
+                        )
                 );
     }
 
@@ -185,7 +206,13 @@ public class issueService {
                 issue.getLocation(),
                 issue.getDateReported(),
                 issue.getStatus(),
-                issue.getStaff()
+                new UserResponseDto(
+                        issue.getUser().getId(),
+                        issue.getUser().getFirstName(),
+                        issue.getUser().getLastName(),
+                        issue.getUser().getEmail(),
+                        issue.getUser().getRole()
+                )
         );
     }
 
@@ -223,7 +250,13 @@ public class issueService {
                 issue.getLocation(),
                 issue.getDateReported(),
                 issue.getStatus(),
-                issue.getStaff()
+                new UserResponseDto(
+                        issue.getUser().getId(),
+                        issue.getUser().getFirstName(),
+                        issue.getUser().getLastName(),
+                        issue.getUser().getEmail(),
+                        issue.getUser().getRole()
+                )
         );
     }
 }

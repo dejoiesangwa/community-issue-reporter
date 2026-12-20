@@ -15,5 +15,5 @@ public record issueStatusResponseDto(long id,
                                      String location,
                                      LocalDate dateReported,
                                      issueStatus status,
-                                     User staff) {
+                                     UserResponseDto staff) {
 }
