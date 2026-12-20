@@ -1,5 +1,6 @@
 package com.miniProjects.communityIssueReporter.Services;
 
+import com.miniProjects.communityIssueReporter.Dtos.UserResponseDto;
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.AssignDtos.issueAssignRequestDto;
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.AssignDtos.issueAssignResponseDto;
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.issueCreation.issueCreationRequestDto;
@@ -68,7 +69,13 @@ public class issueService {
 
         return new issueCreationResponseDto(
                 savedIssue.getId(),
-                savedIssue.getUser(),
+                new UserResponseDto(
+                        savedIssue.getUser().getId(),
+                        savedIssue.getUser().getFirstName(),
+                        savedIssue.getUser().getLastName(),
+                        savedIssue.getUser().getEmail(),
+                        savedIssue.getUser().getRole()
+                ),
                 savedIssue.getTitle(),
                 savedIssue.getCategory(),
                 savedIssue.getDescription(),
@@ -83,7 +90,13 @@ public class issueService {
         .stream()
                 .map(issue -> new issueCreationResponseDto(
                         issue.getId(),
-                        issue.getUser(),
+                        new UserResponseDto(
+                                issue.getUser().getId(),
+                                issue.getUser().getFirstName(),
+                                issue.getUser().getLastName(),
+                                issue.getUser().getEmail(),
+                                issue.getUser().getRole()
+                        ),
                         issue.getTitle(),
                         issue.getCategory(),
                         issue.getDescription(),
@@ -100,7 +113,13 @@ public class issueService {
                 orElseThrow(()-> new issueNotFound("issue not found"));
                 return new issueCreationResponseDto(
                         issue.getId(),
-                        issue.getUser(),
+                        new UserResponseDto(
+                                issue.getUser().getId(),
+                                issue.getUser().getFirstName(),
+                                issue.getUser().getLastName(),
+                                issue.getUser().getEmail(),
+                                issue.getUser().getRole()
+                        ),
                         issue.getTitle(),
                         issue.getCategory(),
                         issue.getDescription(),
@@ -127,7 +146,13 @@ public class issueService {
         issue.setLocation(request.location());
         return new issueUpdateResponseDto(
                 issue.getId(),
-                issue.getUser(),
+                new UserResponseDto(
+                        issue.getUser().getId(),
+                        issue.getUser().getFirstName(),
+                        issue.getUser().getLastName(),
+                        issue.getUser().getEmail(),
+                        issue.getUser().getRole()
+                ),
                 issue.getTitle(),
                 issue.getCategory(),
                 issue.getDescription(),
@@ -147,7 +172,13 @@ public class issueService {
         issue.setStatus(issueStatus.ASSIGNED);
         return new issueAssignResponseDto(
                 issue.getId(),
-                issue.getUser(),
+                new UserResponseDto(
+                        issue.getUser().getId(),
+                        issue.getUser().getFirstName(),
+                        issue.getUser().getLastName(),
+                        issue.getUser().getEmail(),
+                        issue.getUser().getRole()
+                ),
                 issue.getTitle(),
                 issue.getCategory(),
                 issue.getDescription(),
@@ -179,7 +210,13 @@ public class issueService {
         issue.setStatus(request.status());
         return new issueStatusResponseDto(
                 issue.getId(),
-                issue.getUser(),
+                new UserResponseDto(
+                        issue.getUser().getId(),
+                        issue.getUser().getFirstName(),
+                        issue.getUser().getLastName(),
+                        issue.getUser().getEmail(),
+                        issue.getUser().getRole()
+                ),
                 issue.getTitle(),
                 issue.getCategory(),
                 issue.getDescription(),
