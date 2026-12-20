@@ -1,4 +1,4 @@
-package com.miniProjects.communityIssueReporter.Dtos.issueDtos;
+package com.miniProjects.communityIssueReporter.Dtos.issueDtos.issueCreation;
 
 import jakarta.validation.constraints.NotNull;
 

@@ -71,6 +71,7 @@ public class securityConfig {
                                 "/api/auth/login",
                                 "/api/auth/register",
                                 "/api/auth/register-staff",
+                                "/api/auth/register-admin",
                                 "/api/category"
                         ).permitAll()
                         .requestMatchers(
@@ -86,7 +87,10 @@ public class securityConfig {
                                 "/api/category/{id}"
                         )
                         .permitAll()
-
+                        .requestMatchers(
+                                HttpMethod.DELETE,
+                                "/api/issues/{id}/assign"
+                        ).hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
 

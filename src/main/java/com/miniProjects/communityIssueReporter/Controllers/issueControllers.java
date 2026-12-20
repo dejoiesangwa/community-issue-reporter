@@ -1,10 +1,11 @@
 package com.miniProjects.communityIssueReporter.Controllers;
 
-import com.miniProjects.communityIssueReporter.Dtos.issueDtos.issueCreationRequestDto;
-import com.miniProjects.communityIssueReporter.Dtos.issueDtos.issueCreationResponseDto;
+import com.miniProjects.communityIssueReporter.Dtos.issueDtos.AssignDtos.issueAssignRequestDto;
+import com.miniProjects.communityIssueReporter.Dtos.issueDtos.AssignDtos.issueAssignResponseDto;
+import com.miniProjects.communityIssueReporter.Dtos.issueDtos.issueCreation.issueCreationRequestDto;
+import com.miniProjects.communityIssueReporter.Dtos.issueDtos.issueCreation.issueCreationResponseDto;
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.update.issueUpdateRequestDto;
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.update.issueUpdateResponseDto;
-import com.miniProjects.communityIssueReporter.Entities.issue;
 import com.miniProjects.communityIssueReporter.Services.issueService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -60,6 +61,16 @@ public class issueControllers {
             @RequestBody issueUpdateRequestDto request
     ){
         issueUpdateResponseDto response = issueService.update(id,request);
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(response);
+    }
+    @PatchMapping("/issues/{id}/assign")
+    public ResponseEntity<issueAssignResponseDto> assign(
+            @PathVariable long id,
+            @RequestBody issueAssignRequestDto request
+    ){
+        issueAssignResponseDto response = issueService.assign(id,request);
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(response);

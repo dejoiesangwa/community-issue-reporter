@@ -43,6 +43,15 @@ public class authControllers {
                 .status(HttpStatus.CREATED)
                 .body(response);
     }
+    @PostMapping("/register-admin")
+    public ResponseEntity<UserCreationResponseDto> createAdmin(
+            @Valid @RequestBody UserCreationRequestDto request
+    ) {
+        UserCreationResponseDto response = UserService.registerAdmin(request);
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(response);
+    }
 
     @PostMapping("/login")
     public ResponseEntity<loginResponseDto> login(@RequestBody loginRequestDto request) {

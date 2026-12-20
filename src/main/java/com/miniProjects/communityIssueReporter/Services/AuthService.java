@@ -83,4 +83,21 @@ public class AuthService {
         return new UserCreationResponseDto(
                 User.getId(), User.getFirstName(),User.getLastName(),User.getEmail(),User.getRole());
     }
+    public UserCreationResponseDto registerAdmin(@Valid UserCreationRequestDto request) {
+        String email = request.email().trim().toLowerCase();
+        if(UserRepository.existsByEmail(email)){
+            throw new UserAlreadyExists("The user already exists");
+        }
+        User User = new User();
+        User.setFirstName(request.firstName());
+        User.setLastName(request.lastName());
+        User.setEmail(email);
+        User.setPassword(
+                passwordEncoder.encode(request.password())
+        );
+        User.setUserRole(role.ADMIN);
+        UserRepository.save(User);
+        return new UserCreationResponseDto(
+                User.getId(), User.getFirstName(),User.getLastName(),User.getEmail(),User.getRole());
+    }
 }

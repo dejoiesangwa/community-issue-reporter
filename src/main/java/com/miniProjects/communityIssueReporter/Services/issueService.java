@@ -1,12 +1,15 @@
 package com.miniProjects.communityIssueReporter.Services;
 
-import com.miniProjects.communityIssueReporter.Dtos.issueDtos.issueCreationRequestDto;
-import com.miniProjects.communityIssueReporter.Dtos.issueDtos.issueCreationResponseDto;
+import com.miniProjects.communityIssueReporter.Dtos.issueDtos.AssignDtos.issueAssignRequestDto;
+import com.miniProjects.communityIssueReporter.Dtos.issueDtos.AssignDtos.issueAssignResponseDto;
+import com.miniProjects.communityIssueReporter.Dtos.issueDtos.issueCreation.issueCreationRequestDto;
+import com.miniProjects.communityIssueReporter.Dtos.issueDtos.issueCreation.issueCreationResponseDto;
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.update.issueUpdateRequestDto;
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.update.issueUpdateResponseDto;
 import com.miniProjects.communityIssueReporter.Entities.User;
 import com.miniProjects.communityIssueReporter.Entities.category;
 import com.miniProjects.communityIssueReporter.Entities.issue;
+import com.miniProjects.communityIssueReporter.Exceptions.UserNotFound;
 import com.miniProjects.communityIssueReporter.Exceptions.categoryAlreadyExists;
 import com.miniProjects.communityIssueReporter.Exceptions.issueNotFound;
 import com.miniProjects.communityIssueReporter.Repositories.UserRepository;
@@ -16,7 +19,6 @@ import com.miniProjects.communityIssueReporter.enums.issueStatus;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
-import com.miniProjects.communityIssueReporter.Entities.issue;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -123,5 +125,24 @@ public class issueService {
                 issue.getStatus()
         );
 
+    }
+
+    public issueAssignResponseDto assign(long id, issueAssignRequestDto request) {
+        issue issue = issueRepository.findById(id).
+                orElseThrow(()-> new issueNotFound("issue not found"));
+        User staff = UserRepository.findById(request.staff_id()).
+                orElseThrow(()-> new UserNotFound("USER not found"));
+        issue.setStaff(staff);
+        return new issueAssignResponseDto(
+                issue.getId(),
+                issue.getUser(),
+                issue.getTitle(),
+                issue.getCategory(),
+                issue.getDescription(),
+                issue.getLocation(),
+                issue.getDateReported(),
+                issue.getStatus(),
+                issue.getStaff()
+        );
     }
 }
