@@ -77,25 +77,40 @@ public class securityConfig {
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/categories",
-                                "/api/issues",
-                                "/api/issues/{id}",
-                                "/api/users"
+                                "/api/issues/{id}"
                         ).permitAll()
                         .requestMatchers(
                                 HttpMethod.DELETE,
                                 "/api/issue/{id}",
                                 "/api/category/{id}"
-                        )
-                        .permitAll()
+                        ).hasRole("ADMIN")
                         .requestMatchers(
-                                HttpMethod.DELETE,
+                                HttpMethod.PATCH,
                                 "/api/issues/{id}/assign"
                         ).hasRole("ADMIN")
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/issues"
+                        ).hasRole("ADMIN")
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/users"
+                        )
+                        .hasRole("ADMIN")
                         .requestMatchers(
                                 HttpMethod.PATCH,
                                 "/api/issues/{id}/status"
                         )
                         .hasRole("STAFF")
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/staff/my-assigned-issues"
+                        )
+                        .hasRole("STAFF")
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/citizen/my-issues"
+                        ).hasRole("CITIZEN")
                         .anyRequest().authenticated()
                 )
 

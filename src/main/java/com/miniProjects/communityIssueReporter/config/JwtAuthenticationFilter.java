@@ -57,7 +57,6 @@ public class JwtAuthenticationFilter
             if (email != null &&
                 SecurityContextHolder.getContext()
                         .getAuthentication() == null) {
-
                 UserDetails userDetails =
                         userDetailsService.loadUserByUsername(email);
 
@@ -70,6 +69,8 @@ public class JwtAuthenticationFilter
 
                 SecurityContextHolder.getContext()
                         .setAuthentication(authentication);
+                System.out.println("USER AUTHORITIES: " +
+                        authentication.getAuthorities());
             }
 
         } catch (JwtException |

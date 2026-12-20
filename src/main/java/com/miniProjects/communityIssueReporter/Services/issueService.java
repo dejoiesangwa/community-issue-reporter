@@ -22,12 +22,14 @@ import com.miniProjects.communityIssueReporter.Repositories.issueRepository;
 import com.miniProjects.communityIssueReporter.enums.issueStatus;
 import jakarta.transaction.Transactional;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.nio.channels.AcceptPendingException;
+import java.nio.file.AccessDeniedException;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -258,5 +260,75 @@ public class issueService {
                         issue.getUser().getRole()
                 )
         );
+    }
+    public List<issueCreationResponseDto> findMyIssues(){
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        if (authentication == null || !authentication.isAuthenticated() ||
+                authentication instanceof AnonymousAuthenticationToken){
+        throw new AuthenticationCredentialsNotFoundException(
+                "User is not authenticated"
+        );
+        }
+        return issueRepository.findMyIssuesByEmail(email)
+                .stream()
+                .map(issue -> new issueCreationResponseDto(
+                        issue.getId(),
+                        new UserResponseDto(
+                                issue.getUser().getId(),
+                                issue.getUser().getFirstName(),
+                                issue.getUser().getLastName(),
+                                issue.getUser().getEmail(),
+                                issue.getUser().getRole()
+                        ),
+                        issue.getTitle(),
+                        issue.getCategory(),
+                        issue.getDescription(),
+                        issue.getLocation(),
+                        issue.getDateReported(),
+                        issue.getStatus(),
+                        new UserResponseDto(
+                                issue.getUser().getId(),
+                                issue.getUser().getFirstName(),
+                                issue.getUser().getLastName(),
+                                issue.getUser().getEmail(),
+                                issue.getUser().getRole()
+                        )
+                ))
+                .toList();
+    }
+    public List<issueCreationResponseDto> getAssignedIssues(){
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        if(authentication == null|| authentication.isAuthenticated() ||
+        authentication instanceof AnonymousAuthenticationToken){
+            throw new AuthenticationCredentialsNotFoundException("User is not authenticated");
+        }
+        return issueRepository.findAssignedIssuesByStaffEmail(email)
+                .stream()
+                .map(issue -> new issueCreationResponseDto(
+                        issue.getId(),
+                        new UserResponseDto(
+                                issue.getUser().getId(),
+                                issue.getUser().getFirstName(),
+                                issue.getUser().getLastName(),
+                                issue.getUser().getEmail(),
+                                issue.getUser().getRole()
+                        ),
+                        issue.getTitle(),
+                        issue.getCategory(),
+                        issue.getDescription(),
+                        issue.getLocation(),
+                        issue.getDateReported(),
+                        issue.getStatus(),
+                        new UserResponseDto(
+                                issue.getUser().getId(),
+                                issue.getUser().getFirstName(),
+                                issue.getUser().getLastName(),
+                                issue.getUser().getEmail(),
+                                issue.getUser().getRole()
+                        )
+                ))
+                .toList();
     }
 }

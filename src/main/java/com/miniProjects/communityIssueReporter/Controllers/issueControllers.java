@@ -11,6 +11,7 @@ import com.miniProjects.communityIssueReporter.Dtos.issueDtos.update.issueUpdate
 import com.miniProjects.communityIssueReporter.Services.issueService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -86,5 +87,17 @@ public class issueControllers {
        return ResponseEntity
                .status(HttpStatus.OK)
                .body(response);
+    }
+    @GetMapping("/citizen/my-issues")
+    public ResponseEntity<List<issueCreationResponseDto>> myIssues(){
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(issueService.findMyIssues());
+    }
+    @GetMapping("/staff/my-assigned-issues")
+    public ResponseEntity<List<issueCreationResponseDto>> getAssignedIssues(){
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(issueService.getAssignedIssues());
     }
 }
