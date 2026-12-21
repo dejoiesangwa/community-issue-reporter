@@ -12,14 +12,12 @@ import com.miniProjects.communityIssueReporter.Repositories.UserRepository;
 import com.miniProjects.communityIssueReporter.Repositories.commentRepository;
 import com.miniProjects.communityIssueReporter.Repositories.issueRepository;
 import jakarta.transaction.Transactional;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
-import java.nio.file.AccessDeniedException;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -58,35 +56,17 @@ public class commentService {
                 savedComment.getId(),
                 new issueCreationResponseDto(
                         savedComment.getIssue().getId(),
-                        new UserResponseDto(
-                                savedComment.getIssue().getUser().getId(),
-                                savedComment.getIssue().getUser().getFirstName(),
-                                savedComment.getIssue().getUser().getLastName(),
-                                savedComment.getIssue().getUser().getEmail(),
-                                savedComment.getIssue().getUser().getRole()
-                        ),
+                        toUserResponse(savedComment.getIssue().getUser()),
                         savedComment.getIssue().getTitle(),
                         savedComment.getIssue().getCategory(),
                         savedComment.getIssue().getDescription(),
                         savedComment.getIssue().getLocation(),
                         savedComment.getIssue().getDateReported(),
                         savedComment.getIssue().getStatus(),
-                        new UserResponseDto(
-                                savedComment.getIssue().getStaff().getId(),
-                                savedComment.getIssue().getStaff().getFirstName(),
-                                savedComment.getIssue().getStaff().getLastName(),
-                                savedComment.getIssue().getStaff().getEmail(),
-                                savedComment.getIssue().getStaff().getRole()
-                        )
+                        toUserResponse(savedComment.getIssue().getStaff())
                 ),
                 savedComment.getDescription(),
-                new UserResponseDto(
-                        savedComment.getcommenter().getId(),
-                        savedComment.getcommenter().getFirstName(),
-                        savedComment.getcommenter().getLastName(),
-                        savedComment.getcommenter().getEmail(),
-                        savedComment.getcommenter().getRole()
-                ),
+                toUserResponse(savedComment.getcommenter()),
                 savedComment.getCommentDate()
 
         );
@@ -98,37 +78,32 @@ public class commentService {
                         comment.getId(),
                         new issueCreationResponseDto(
                                 comment.getIssue().getId(),
-                                new UserResponseDto(
-                                        comment.getIssue().getUser().getId(),
-                                        comment.getIssue().getUser().getFirstName(),
-                                        comment.getIssue().getUser().getLastName(),
-                                        comment.getIssue().getUser().getEmail(),
-                                        comment.getIssue().getUser().getRole()
-                                ),
+                                toUserResponse(comment.getIssue().getUser()),
                                 comment.getIssue().getTitle(),
                                 comment.getIssue().getCategory(),
                                 comment.getIssue().getDescription(),
                                 comment.getIssue().getLocation(),
                                 comment.getIssue().getDateReported(),
                                 comment.getIssue().getStatus(),
-                                new UserResponseDto(
-                                        comment.getIssue().getStaff().getId(),
-                                        comment.getIssue().getStaff().getFirstName(),
-                                        comment.getIssue().getStaff().getLastName(),
-                                        comment.getIssue().getStaff().getEmail(),
-                                        comment.getIssue().getStaff().getRole()
-                                )
+                                toUserResponse(comment.getIssue().getStaff())
                         ),
                         comment.getDescription(),
-                        new UserResponseDto(
-                                comment.getcommenter().getId(),
-                                comment.getcommenter().getFirstName(),
-                                comment.getcommenter().getLastName(),
-                                comment.getcommenter().getEmail(),
-                                comment.getcommenter().getRole()
-                        ),
+                        toUserResponse(comment.getcommenter()),
                         comment.getCommentDate()
 
                 )).toList();
+    }
+
+    private UserResponseDto toUserResponse(User user) {
+        if (user == null) {
+            return null;
+        }
+        return new UserResponseDto(
+                user.getId(),
+                user.getFirstName(),
+                user.getLastName(),
+                user.getEmail(),
+                user.getRole()
+        );
     }
 }

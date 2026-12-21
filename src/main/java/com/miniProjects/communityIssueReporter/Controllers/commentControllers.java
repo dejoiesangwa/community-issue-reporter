@@ -27,7 +27,7 @@ public class commentControllers {
                 .status(HttpStatus.CREATED)
                 .body(response);
     }
-    @GetMapping("/api/issue/{id}/comments")
+    @GetMapping("/issue/{id}/comments")
     public ResponseEntity<List<commentResponseDto>> getComments(
             @PathVariable long id
     ){
