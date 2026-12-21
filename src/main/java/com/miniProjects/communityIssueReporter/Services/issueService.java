@@ -88,11 +88,11 @@ public class issueService {
                 savedIssue.getDateReported(),
                 savedIssue.getStatus(),
                 new UserResponseDto(
-                        savedIssue.getUser().getId(),
-                        savedIssue.getUser().getFirstName(),
-                        savedIssue.getUser().getLastName(),
-                        savedIssue.getUser().getEmail(),
-                        savedIssue.getUser().getRole()
+                        savedIssue.getStaff().getId(),
+                        savedIssue.getStaff().getFirstName(),
+                        savedIssue.getStaff().getLastName(),
+                        savedIssue.getStaff().getEmail(),
+                        savedIssue.getStaff().getRole()
                 )
         );
     }
@@ -115,11 +115,11 @@ public class issueService {
                         issue.getDateReported(),
                         issue.getStatus(),
                         new UserResponseDto(
-                                issue.getUser().getId(),
-                                issue.getUser().getFirstName(),
-                                issue.getUser().getLastName(),
-                                issue.getUser().getEmail(),
-                                issue.getUser().getRole()
+                                issue.getStaff().getId(),
+                                issue.getStaff().getFirstName(),
+                                issue.getStaff().getLastName(),
+                                issue.getStaff().getEmail(),
+                                issue.getStaff().getRole()
                         )
                 ))
                         .toList();
@@ -144,11 +144,11 @@ public class issueService {
                         issue.getDateReported(),
                         issue.getStatus(),
                         new UserResponseDto(
-                                issue.getUser().getId(),
-                                issue.getUser().getFirstName(),
-                                issue.getUser().getLastName(),
-                                issue.getUser().getEmail(),
-                                issue.getUser().getRole()
+                                issue.getStaff().getId(),
+                                issue.getStaff().getFirstName(),
+                                issue.getStaff().getLastName(),
+                                issue.getStaff().getEmail(),
+                                issue.getStaff().getRole()
                         )
                 );
     }
@@ -209,11 +209,11 @@ public class issueService {
                 issue.getDateReported(),
                 issue.getStatus(),
                 new UserResponseDto(
-                        issue.getUser().getId(),
-                        issue.getUser().getFirstName(),
-                        issue.getUser().getLastName(),
-                        issue.getUser().getEmail(),
-                        issue.getUser().getRole()
+                        issue.getStaff().getId(),
+                        issue.getStaff().getFirstName(),
+                        issue.getStaff().getLastName(),
+                        issue.getStaff().getEmail(),
+                        issue.getStaff().getRole()
                 )
         );
     }
@@ -253,11 +253,11 @@ public class issueService {
                 issue.getDateReported(),
                 issue.getStatus(),
                 new UserResponseDto(
-                        issue.getUser().getId(),
-                        issue.getUser().getFirstName(),
-                        issue.getUser().getLastName(),
-                        issue.getUser().getEmail(),
-                        issue.getUser().getRole()
+                        issue.getStaff().getId(),
+                        issue.getStaff().getFirstName(),
+                        issue.getStaff().getLastName(),
+                        issue.getStaff().getEmail(),
+                        issue.getStaff().getRole()
                 )
         );
     }
@@ -287,11 +287,11 @@ public class issueService {
                         issue.getDateReported(),
                         issue.getStatus(),
                         new UserResponseDto(
-                                issue.getUser().getId(),
-                                issue.getUser().getFirstName(),
-                                issue.getUser().getLastName(),
-                                issue.getUser().getEmail(),
-                                issue.getUser().getRole()
+                                issue.getStaff().getId(),
+                                issue.getStaff().getFirstName(),
+                                issue.getStaff().getLastName(),
+                                issue.getStaff().getEmail(),
+                                issue.getStaff().getRole()
                         )
                 ))
                 .toList();
@@ -321,11 +321,11 @@ public class issueService {
                         issue.getDateReported(),
                         issue.getStatus(),
                         new UserResponseDto(
-                                issue.getUser().getId(),
-                                issue.getUser().getFirstName(),
-                                issue.getUser().getLastName(),
-                                issue.getUser().getEmail(),
-                                issue.getUser().getRole()
+                                issue.getStaff().getId(),
+                                issue.getStaff().getFirstName(),
+                                issue.getStaff().getLastName(),
+                                issue.getStaff().getEmail(),
+                                issue.getStaff().getRole()
                         )
                 ))
                 .toList();

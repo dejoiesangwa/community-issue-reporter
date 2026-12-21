@@ -116,6 +116,10 @@ public class securityConfig {
                                 HttpMethod.POST,
                                 "/api/issue/{id}/comment"
                         ).hasAnyRole("STAFF","CITIZEN","ADMIN")
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/issue/{id}/comments"
+                        ).hasAnyRole("STAFF","CITIZEN","ADMIN")
                         .anyRequest().authenticated()
                 )
 
