@@ -8,11 +8,13 @@ import com.miniProjects.communityIssueReporter.Exceptions.categoryAlreadyInUse;
 import com.miniProjects.communityIssueReporter.Exceptions.categoryDoesntExists;
 import com.miniProjects.communityIssueReporter.Repositories.categoryRepository;
 import com.miniProjects.communityIssueReporter.Repositories.issueRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@Transactional
 public class categoryService {
     private final categoryRepository categoryRepository;
     private final issueRepository issueRepository;

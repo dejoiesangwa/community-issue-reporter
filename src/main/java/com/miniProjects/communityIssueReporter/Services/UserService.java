@@ -2,6 +2,7 @@ package com.miniProjects.communityIssueReporter.Services;
 
 import com.miniProjects.communityIssueReporter.Dtos.UserResponseDto;
 import com.miniProjects.communityIssueReporter.Repositories.UserRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

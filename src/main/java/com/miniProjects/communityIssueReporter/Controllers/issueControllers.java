@@ -24,7 +24,7 @@ public class issueControllers {
         this.issueService = issueService;
     }
 
-    @PostMapping("/issues")
+    @PostMapping("/issue")
     public ResponseEntity<issueCreationResponseDto> issueCreation(
             @RequestBody issueCreationRequestDto request
     ){

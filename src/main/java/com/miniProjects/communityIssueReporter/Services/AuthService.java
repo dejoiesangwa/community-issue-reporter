@@ -9,6 +9,7 @@ import com.miniProjects.communityIssueReporter.Entities.User;
 import com.miniProjects.communityIssueReporter.Exceptions.UserAlreadyExists;
 import com.miniProjects.communityIssueReporter.Repositories.UserRepository;
 import com.miniProjects.communityIssueReporter.enums.role;
+import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -18,6 +19,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
+@Transactional
 public class AuthService {
     private final JwtService JwtService;
     private final UserRepository UserRepository;

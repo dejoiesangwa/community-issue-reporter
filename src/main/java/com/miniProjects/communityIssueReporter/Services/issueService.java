@@ -263,13 +263,12 @@ public class issueService {
     }
     public List<issueCreationResponseDto> findMyIssues(){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String email = authentication.getName();
         if (authentication == null || !authentication.isAuthenticated() ||
                 authentication instanceof AnonymousAuthenticationToken){
         throw new AuthenticationCredentialsNotFoundException(
-                "User is not authenticated"
-        );
+                "User is not authenticated");
         }
+        String email = authentication.getName();
         return issueRepository.findMyIssuesByEmail(email)
                 .stream()
                 .map(issue -> new issueCreationResponseDto(

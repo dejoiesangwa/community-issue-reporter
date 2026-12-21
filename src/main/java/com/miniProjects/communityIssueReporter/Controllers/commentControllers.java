@@ -1,7 +1,28 @@
 package com.miniProjects.communityIssueReporter.Controllers;
 
-import org.springframework.web.bind.annotation.RestController;
+import com.miniProjects.communityIssueReporter.Dtos.commentDtos.commentRequestDto;
+import com.miniProjects.communityIssueReporter.Dtos.commentDtos.commentResponseDto;
+import com.miniProjects.communityIssueReporter.Services.commentService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
+@RequestMapping("/api")
 public class commentControllers {
+    private final commentService commentService;
+
+    public commentControllers(commentService commentService) {
+        this.commentService = commentService;
+    }
+    @PostMapping("/issue/{id}/comment")
+    public ResponseEntity<commentResponseDto> addComment(
+            @PathVariable long id,
+            @RequestBody commentRequestDto request
+    ){
+        commentResponseDto response = commentService.addComment(id,request);
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(response);
+    }
 }

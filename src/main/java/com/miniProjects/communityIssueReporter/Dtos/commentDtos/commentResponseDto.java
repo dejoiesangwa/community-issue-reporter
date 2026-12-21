@@ -1,5 +1,6 @@
 package com.miniProjects.communityIssueReporter.Dtos.commentDtos;
 
+import com.miniProjects.communityIssueReporter.Dtos.UserResponseDto;
 import com.miniProjects.communityIssueReporter.Entities.User;
 import com.miniProjects.communityIssueReporter.Entities.issue;
 import jakarta.persistence.JoinColumn;
@@ -11,7 +12,7 @@ public record commentResponseDto(
          long id,
          issue issue,
          String description,
-         User commenter,
+         UserResponseDto commenter,
          LocalDate commentDate
 ) {
 }
