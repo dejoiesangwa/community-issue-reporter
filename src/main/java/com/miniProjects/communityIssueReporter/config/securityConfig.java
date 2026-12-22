@@ -91,7 +91,7 @@ public class securityConfig {
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/issue"
-                        ).hasRole("ADMIN")
+                        ).hasRole("CITIZEN")
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/users",

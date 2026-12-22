@@ -74,26 +74,14 @@ public class issueService {
 
         return new issueCreationResponseDto(
                 savedIssue.getId(),
-                new UserResponseDto(
-                        savedIssue.getUser().getId(),
-                        savedIssue.getUser().getFirstName(),
-                        savedIssue.getUser().getLastName(),
-                        savedIssue.getUser().getEmail(),
-                        savedIssue.getUser().getRole()
-                ),
+                toUserDto(savedIssue.getUser()),
                 savedIssue.getTitle(),
                 savedIssue.getCategory(),
                 savedIssue.getDescription(),
                 savedIssue.getLocation(),
                 savedIssue.getDateReported(),
                 savedIssue.getStatus(),
-                new UserResponseDto(
-                        savedIssue.getStaff().getId(),
-                        savedIssue.getStaff().getFirstName(),
-                        savedIssue.getStaff().getLastName(),
-                        savedIssue.getStaff().getEmail(),
-                        savedIssue.getStaff().getRole()
-                )
+                toUserDto(savedIssue.getStaff())
         );
     }
     public List<issueCreationResponseDto> getAllIssues(){
@@ -101,26 +89,14 @@ public class issueService {
         .stream()
                 .map(issue -> new issueCreationResponseDto(
                         issue.getId(),
-                        new UserResponseDto(
-                                issue.getUser().getId(),
-                                issue.getUser().getFirstName(),
-                                issue.getUser().getLastName(),
-                                issue.getUser().getEmail(),
-                                issue.getUser().getRole()
-                        ),
+                        toUserDto(issue.getUser()),
                         issue.getTitle(),
                         issue.getCategory(),
                         issue.getDescription(),
                         issue.getLocation(),
                         issue.getDateReported(),
                         issue.getStatus(),
-                        new UserResponseDto(
-                                issue.getStaff().getId(),
-                                issue.getStaff().getFirstName(),
-                                issue.getStaff().getLastName(),
-                                issue.getStaff().getEmail(),
-                                issue.getStaff().getRole()
-                        )
+                        toUserDto(issue.getStaff())
                 ))
                         .toList();
     }
@@ -130,26 +106,14 @@ public class issueService {
                 orElseThrow(()-> new issueNotFound("issue not found"));
                 return new issueCreationResponseDto(
                         issue.getId(),
-                        new UserResponseDto(
-                                issue.getUser().getId(),
-                                issue.getUser().getFirstName(),
-                                issue.getUser().getLastName(),
-                                issue.getUser().getEmail(),
-                                issue.getUser().getRole()
-                        ),
+                        toUserDto(issue.getUser()),
                         issue.getTitle(),
                         issue.getCategory(),
                         issue.getDescription(),
                         issue.getLocation(),
                         issue.getDateReported(),
                         issue.getStatus(),
-                        new UserResponseDto(
-                                issue.getStaff().getId(),
-                                issue.getStaff().getFirstName(),
-                                issue.getStaff().getLastName(),
-                                issue.getStaff().getEmail(),
-                                issue.getStaff().getRole()
-                        )
+                        toUserDto(issue.getStaff())
                 );
     }
 
@@ -169,13 +133,7 @@ public class issueService {
         issue.setLocation(request.location());
         return new issueUpdateResponseDto(
                 issue.getId(),
-                new UserResponseDto(
-                        issue.getUser().getId(),
-                        issue.getUser().getFirstName(),
-                        issue.getUser().getLastName(),
-                        issue.getUser().getEmail(),
-                        issue.getUser().getRole()
-                ),
+                toUserDto(issue.getUser()),
                 issue.getTitle(),
                 issue.getCategory(),
                 issue.getDescription(),
@@ -195,26 +153,14 @@ public class issueService {
         issue.setStatus(issueStatus.ASSIGNED);
         return new issueAssignResponseDto(
                 issue.getId(),
-                new UserResponseDto(
-                        issue.getUser().getId(),
-                        issue.getUser().getFirstName(),
-                        issue.getUser().getLastName(),
-                        issue.getUser().getEmail(),
-                        issue.getUser().getRole()
-                ),
+                toUserDto(issue.getUser()),
                 issue.getTitle(),
                 issue.getCategory(),
                 issue.getDescription(),
                 issue.getLocation(),
                 issue.getDateReported(),
                 issue.getStatus(),
-                new UserResponseDto(
-                        issue.getStaff().getId(),
-                        issue.getStaff().getFirstName(),
-                        issue.getStaff().getLastName(),
-                        issue.getStaff().getEmail(),
-                        issue.getStaff().getRole()
-                )
+                toUserDto(issue.getStaff())
         );
     }
 
@@ -239,26 +185,14 @@ public class issueService {
         issue.setStatus(request.status());
         return new issueStatusResponseDto(
                 issue.getId(),
-                new UserResponseDto(
-                        issue.getUser().getId(),
-                        issue.getUser().getFirstName(),
-                        issue.getUser().getLastName(),
-                        issue.getUser().getEmail(),
-                        issue.getUser().getRole()
-                ),
+                toUserDto(issue.getUser()),
                 issue.getTitle(),
                 issue.getCategory(),
                 issue.getDescription(),
                 issue.getLocation(),
                 issue.getDateReported(),
                 issue.getStatus(),
-                new UserResponseDto(
-                        issue.getStaff().getId(),
-                        issue.getStaff().getFirstName(),
-                        issue.getStaff().getLastName(),
-                        issue.getStaff().getEmail(),
-                        issue.getStaff().getRole()
-                )
+                toUserDto(issue.getStaff())
         );
     }
     public List<issueCreationResponseDto> findMyIssues(){
@@ -273,26 +207,14 @@ public class issueService {
                 .stream()
                 .map(issue -> new issueCreationResponseDto(
                         issue.getId(),
-                        new UserResponseDto(
-                                issue.getUser().getId(),
-                                issue.getUser().getFirstName(),
-                                issue.getUser().getLastName(),
-                                issue.getUser().getEmail(),
-                                issue.getUser().getRole()
-                        ),
+                        toUserDto(issue.getUser()),
                         issue.getTitle(),
                         issue.getCategory(),
                         issue.getDescription(),
                         issue.getLocation(),
                         issue.getDateReported(),
                         issue.getStatus(),
-                        new UserResponseDto(
-                                issue.getStaff().getId(),
-                                issue.getStaff().getFirstName(),
-                                issue.getStaff().getLastName(),
-                                issue.getStaff().getEmail(),
-                                issue.getStaff().getRole()
-                        )
+                        toUserDto(issue.getStaff())
                 ))
                 .toList();
     }
@@ -307,27 +229,27 @@ public class issueService {
                 .stream()
                 .map(issue -> new issueCreationResponseDto(
                         issue.getId(),
-                        new UserResponseDto(
-                                issue.getUser().getId(),
-                                issue.getUser().getFirstName(),
-                                issue.getUser().getLastName(),
-                                issue.getUser().getEmail(),
-                                issue.getUser().getRole()
-                        ),
+                        toUserDto(issue.getUser()),
                         issue.getTitle(),
                         issue.getCategory(),
                         issue.getDescription(),
                         issue.getLocation(),
                         issue.getDateReported(),
                         issue.getStatus(),
-                        new UserResponseDto(
-                                issue.getStaff().getId(),
-                                issue.getStaff().getFirstName(),
-                                issue.getStaff().getLastName(),
-                                issue.getStaff().getEmail(),
-                                issue.getStaff().getRole()
-                        )
+                        toUserDto(issue.getStaff())
                 ))
                 .toList();
+    }
+    private UserResponseDto toUserDto(User user) {
+        if (user == null) {
+            return null;
+        }
+        return new UserResponseDto(
+                user.getId(),
+                user.getFirstName(),
+                user.getLastName(),
+                user.getEmail(),
+                user.getRole()
+        );
     }
 }
