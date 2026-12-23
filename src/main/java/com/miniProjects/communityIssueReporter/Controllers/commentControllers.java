@@ -3,6 +3,7 @@ package com.miniProjects.communityIssueReporter.Controllers;
 import com.miniProjects.communityIssueReporter.Dtos.commentDtos.commentRequestDto;
 import com.miniProjects.communityIssueReporter.Dtos.commentDtos.commentResponseDto;
 import com.miniProjects.communityIssueReporter.Services.commentService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,7 +21,7 @@ public class commentControllers {
     @PostMapping("/issue/{id}/comment")
     public ResponseEntity<commentResponseDto> addComment(
             @PathVariable long id,
-            @RequestBody commentRequestDto request
+            @Valid @RequestBody commentRequestDto request
     ){
         commentResponseDto response = commentService.addComment(id,request);
         return ResponseEntity

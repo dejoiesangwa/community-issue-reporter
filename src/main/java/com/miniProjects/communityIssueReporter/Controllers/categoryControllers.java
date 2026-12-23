@@ -6,6 +6,7 @@ import com.miniProjects.communityIssueReporter.Entities.category;
 import com.miniProjects.communityIssueReporter.Entities.issue;
 import com.miniProjects.communityIssueReporter.Services.categoryService;
 import com.miniProjects.communityIssueReporter.Services.issueService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,7 +24,7 @@ public class categoryControllers {
 
     @PostMapping("/category")
     public ResponseEntity<categoryCreationResponseDto> create(
-            @RequestBody categoryCreationRequestDto request
+            @Valid @RequestBody categoryCreationRequestDto request
 ){
     categoryCreationResponseDto response = categoryService.create(request);
     return ResponseEntity

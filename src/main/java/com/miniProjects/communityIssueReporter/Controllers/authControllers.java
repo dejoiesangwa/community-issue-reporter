@@ -54,7 +54,7 @@ public class authControllers {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<loginResponseDto> login(@RequestBody loginRequestDto request) {
+    public ResponseEntity<loginResponseDto> login( @Valid @RequestBody loginRequestDto request) {
         loginResponseDto response = UserService.login(request);
         return ResponseEntity
                 .status(HttpStatus.OK)

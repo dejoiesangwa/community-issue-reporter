@@ -9,6 +9,7 @@ import com.miniProjects.communityIssueReporter.Dtos.issueDtos.statusDtos.issueSt
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.update.issueUpdateRequestDto;
 import com.miniProjects.communityIssueReporter.Dtos.issueDtos.update.issueUpdateResponseDto;
 import com.miniProjects.communityIssueReporter.Services.issueService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -26,7 +27,7 @@ public class issueControllers {
 
     @PostMapping("/issue")
     public ResponseEntity<issueCreationResponseDto> issueCreation(
-            @RequestBody issueCreationRequestDto request
+           @Valid @RequestBody issueCreationRequestDto request
     ){
       issueCreationResponseDto response =  issueService.create(request);
       return ResponseEntity
@@ -34,7 +35,7 @@ public class issueControllers {
               .body(response);
     }
     @GetMapping("/issues")
-    public ResponseEntity<List<issueCreationResponseDto>> issueCreation(){
+    public ResponseEntity<List<issueCreationResponseDto>> getAllIssues(){
 
         return ResponseEntity
                 .status(HttpStatus.OK)
@@ -61,7 +62,7 @@ public class issueControllers {
     @PutMapping("/issue/{id}")
     public ResponseEntity<issueUpdateResponseDto> updateIssue(
             @PathVariable long id,
-            @RequestBody issueUpdateRequestDto request
+           @Valid @RequestBody issueUpdateRequestDto request
     ){
         issueUpdateResponseDto response = issueService.update(id,request);
         return ResponseEntity
@@ -71,7 +72,7 @@ public class issueControllers {
     @PatchMapping("/issue/{id}/assign")
     public ResponseEntity<issueAssignResponseDto> assign(
             @PathVariable long id,
-            @RequestBody issueAssignRequestDto request
+           @Valid @RequestBody issueAssignRequestDto request
     ){
         issueAssignResponseDto response = issueService.assign(id,request);
         return ResponseEntity
@@ -81,7 +82,7 @@ public class issueControllers {
     @PatchMapping("/issue/{id}/status")
     public ResponseEntity<issueStatusResponseDto> change_status(
             @PathVariable long id,
-            @RequestBody issueStatusRequestDto request
+           @Valid @RequestBody issueStatusRequestDto request
     ){
        issueStatusResponseDto response = issueService.update_status(id,request);
        return ResponseEntity
