@@ -80,8 +80,7 @@ public class securityConfig {
                         ).hasRole("ADMIN")
                         .requestMatchers(
                                 HttpMethod.GET,
-                                "/api/categories",
-                                "/api/issue/{id}"
+                                "/api/categories"
                         ).permitAll()
                         .requestMatchers(
                                 HttpMethod.DELETE,
@@ -122,7 +121,8 @@ public class securityConfig {
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/issue/{id}/comments",
-                                "/api/issues"
+                                "/api/issues",
+                                "/api/issue/{id}"
                         ).authenticated()
                         .anyRequest().authenticated()
                 )

@@ -36,7 +36,7 @@ public class commentService {
     @Transactional
     public commentResponseDto  addComment(long id, commentRequestDto request){
         issue issue = issueRepository.findById(id)
-                .orElseThrow(()-> new issueNotFound("user not found"));
+                .orElseThrow(()-> new issueNotFound("issue not found"));
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if(authentication == null|| !authentication.isAuthenticated() ||
@@ -73,6 +73,9 @@ public class commentService {
         );
     }
     public List<commentResponseDto> getComments(long id){
+        if (!issueRepository.existsById(id)) {
+            throw new issueNotFound("Issue not found");
+        }
         return commentRepository.findByIssueId(id)
                 .stream()
                 .map(comment -> new commentResponseDto(
