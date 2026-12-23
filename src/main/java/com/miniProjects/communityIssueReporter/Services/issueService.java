@@ -17,6 +17,7 @@ import com.miniProjects.communityIssueReporter.Repositories.UserRepository;
 import com.miniProjects.communityIssueReporter.Repositories.categoryRepository;
 import com.miniProjects.communityIssueReporter.Repositories.issueRepository;
 import com.miniProjects.communityIssueReporter.enums.issueStatus;
+import com.miniProjects.communityIssueReporter.enums.role;
 import jakarta.transaction.Transactional;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
@@ -26,7 +27,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import java.nio.channels.AcceptPendingException;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -50,12 +50,12 @@ public class issueService {
         if(authentication == null ||
                 !authentication.isAuthenticated() ||
                 authentication instanceof AnonymousAuthenticationToken){
-            throw new AcceptPendingException();
+            throw new AuthenticationCredentialsNotFoundException("user is not authentication");
         }
         String email = authentication.getName();
         category category = categoryRepository.findById(request.categoryId())
                 .orElseThrow(() ->
-                        new categoryAlreadyExists("category not found"));
+                        new categoryDoesntExists("category not found"));
         User User = UserRepository.findByEmail(email)
                 .orElseThrow(() ->
                         new UsernameNotFoundException("User not found"));
@@ -172,6 +172,11 @@ public class issueService {
                 orElseThrow(()-> new issueNotFound("issue not found"));
         User staff = UserRepository.findById(request.staff_id()).
                 orElseThrow(()-> new UserNotFound("USER not found"));
+        if (staff.getRole() != role.STAFF) {
+            throw  new InvalidAssignment(
+                    "The selected user is not a staff member"
+            );
+        }
         issue.setStaff(staff);
         issue.setStatus(issueStatus.ASSIGNED);
         return new issueAssignResponseDto(
@@ -195,7 +200,7 @@ public class issueService {
         if(authentication == null ||
                 !authentication.isAuthenticated() ||
                 authentication instanceof AnonymousAuthenticationToken){
-            throw new AcceptPendingException();
+            throw new AuthenticationCredentialsNotFoundException("user is not authentication");
         }
         String email = authentication.getName();
 
