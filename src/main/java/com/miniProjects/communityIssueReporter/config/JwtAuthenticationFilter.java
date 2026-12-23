@@ -69,8 +69,6 @@ public class JwtAuthenticationFilter
 
                 SecurityContextHolder.getContext()
                         .setAuthentication(authentication);
-                System.out.println("USER AUTHORITIES: " +
-                        authentication.getAuthorities());
             }
 
         } catch (JwtException |

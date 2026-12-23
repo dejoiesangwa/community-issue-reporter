@@ -18,11 +18,9 @@ import java.util.List;
 @RequestMapping("/api/auth")
 public class authControllers {
     private final AuthService UserService;
-    private final issueService issueService;
 
-    public authControllers(issueService issueService, AuthService authService) {
+    public authControllers( AuthService authService) {
         this.UserService = authService;
-        this.issueService = issueService;
     }
 
     @PostMapping("/register")

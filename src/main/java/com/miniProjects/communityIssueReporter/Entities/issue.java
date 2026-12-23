@@ -43,8 +43,6 @@ public class issue {
         this.dateReported =dateReported;
     }
 
-    private void U() {
-    }
 
     public long getId() {
         return id;
