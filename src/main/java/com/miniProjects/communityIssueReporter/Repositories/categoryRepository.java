@@ -1,6 +1,5 @@
 package com.miniProjects.communityIssueReporter.Repositories;
 
-import com.miniProjects.communityIssueReporter.Entities.User;
 import com.miniProjects.communityIssueReporter.Entities.category;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;

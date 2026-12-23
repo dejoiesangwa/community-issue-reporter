@@ -10,7 +10,7 @@ public class comment {
     @Id
     @GeneratedValue(strategy= GenerationType.SEQUENCE)
     private long id;
-    @ManyToOne(fetch = FetchType.EAGER, optional = false)
+    @ManyToOne( optional = false)
     @JoinColumn(name= "issue_id",nullable = false)
     private issue issue;
     private String description;
