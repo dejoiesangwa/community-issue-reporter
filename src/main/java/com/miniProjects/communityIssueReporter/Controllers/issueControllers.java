@@ -47,7 +47,7 @@ public class issueControllers {
     ) {
         issueCreationResponseDto response = issueService.getIssueById(id);
         return ResponseEntity
-                .status(HttpStatus.FOUND)
+                .status(HttpStatus.OK)
                 .body(response);
     }
     @DeleteMapping("/issue/{id}")
@@ -55,9 +55,7 @@ public class issueControllers {
             @PathVariable long id
     ){
         issueService.deleteById(id);
-        return ResponseEntity
-                .status(HttpStatus.GONE)
-                .body("issue deleted");
+        return ResponseEntity.noContent().build();
     }
     @PutMapping("/issue/{id}")
     public ResponseEntity<issueUpdateResponseDto> updateIssue(

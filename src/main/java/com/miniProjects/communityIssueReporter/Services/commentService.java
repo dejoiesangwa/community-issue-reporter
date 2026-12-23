@@ -8,6 +8,7 @@ import com.miniProjects.communityIssueReporter.Entities.User;
 import com.miniProjects.communityIssueReporter.Entities.comment;
 import com.miniProjects.communityIssueReporter.Entities.issue;
 import com.miniProjects.communityIssueReporter.Exceptions.UserNotFound;
+import com.miniProjects.communityIssueReporter.Exceptions.issueNotFound;
 import com.miniProjects.communityIssueReporter.Repositories.UserRepository;
 import com.miniProjects.communityIssueReporter.Repositories.commentRepository;
 import com.miniProjects.communityIssueReporter.Repositories.issueRepository;
@@ -35,7 +36,7 @@ public class commentService {
     @Transactional
     public commentResponseDto  addComment(long id, commentRequestDto request){
         issue issue = issueRepository.findById(id)
-                .orElseThrow(()-> new UserNotFound("user not found"));
+                .orElseThrow(()-> new issueNotFound("user not found"));
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if(authentication == null|| !authentication.isAuthenticated() ||
