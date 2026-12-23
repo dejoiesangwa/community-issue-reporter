@@ -5,7 +5,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 
 public record issueAssignRequestDto(
-        @NotBlank
         @Positive
         long staff_id
 ) {

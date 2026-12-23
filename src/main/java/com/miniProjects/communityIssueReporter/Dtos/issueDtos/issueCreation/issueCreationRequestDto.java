@@ -15,8 +15,7 @@ public record issueCreationRequestDto(
         @NotBlank
         @Size(min = 3)
         String location,
-        @NotNull
-        @Positive
+        @Positive(message = "Category ID must be positive")
         long categoryId
 
 ) {

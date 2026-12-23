@@ -6,6 +6,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import java.nio.file.AccessDeniedException;
+
 @RestControllerAdvice
 public class globalExceptionHandler {
     @ExceptionHandler(UserAlreadyExists.class)
@@ -39,13 +41,43 @@ public class globalExceptionHandler {
                 .body(ex.getMessage());
     }
     @ExceptionHandler(categoryAlreadyInUse.class)
-    public ResponseEntity<String> handlerCategoryAlreadyInUse(categoryDoesntExists ex){
+    public ResponseEntity<String> handlerCategoryAlreadyInUse(categoryAlreadyInUse ex){
         return ResponseEntity
                 .status(HttpStatus.CONFLICT)
                 .body(ex.getMessage());
     }
     @ExceptionHandler(NotAssignedToIssue.class)
     public ResponseEntity<String> handlerNotAssignedToIssue(NotAssignedToIssue ex){
+        return ResponseEntity
+                .status(HttpStatus.FORBIDDEN)
+                .body(ex.getMessage());
+    }
+    @ExceptionHandler(UserNotFound.class)
+    public ResponseEntity<String> handlerUserNotFound(UserNotFound ex){
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(ex.getMessage());
+    }
+    @ExceptionHandler(InvalidAssignment.class)
+    public ResponseEntity<String> handleInvalidAssignment(
+            InvalidAssignment ex
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(ex.getMessage());
+    }
+    @ExceptionHandler(InvalidIssueState.class)
+    public ResponseEntity<String> handleInvalidIssueState(
+            InvalidIssueState ex
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(ex.getMessage());
+    }
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<String> handleAccessDenied(
+            AccessDeniedException ex
+    ) {
         return ResponseEntity
                 .status(HttpStatus.FORBIDDEN)
                 .body(ex.getMessage());

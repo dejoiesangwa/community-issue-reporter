@@ -39,12 +39,10 @@ public class categoryControllers {
                 .body(categoryService.getAllCategories());
     }
     @DeleteMapping("/category/{id}")
-    public ResponseEntity<String> DeleteCategory(
+    public ResponseEntity<Void> DeleteCategory(
             @PathVariable long id
     ){
         categoryService.deleteById(id);
-        return ResponseEntity
-                .status(HttpStatus.OK)
-                .body("issue deleted");
+        return ResponseEntity.noContent().build();
     }
 }
