@@ -40,7 +40,7 @@ public class issueControllers {
                 .status(HttpStatus.OK)
                 .body(issueService.getAllIssues());
     }
-    @GetMapping("issues/{id}")
+    @GetMapping("issue/{id}")
     public ResponseEntity<issueCreationResponseDto> getIssue(
             @PathVariable long id
     ) {
@@ -68,7 +68,7 @@ public class issueControllers {
                 .status(HttpStatus.OK)
                 .body(response);
     }
-    @PatchMapping("/issues/{id}/assign")
+    @PatchMapping("/issue/{id}/assign")
     public ResponseEntity<issueAssignResponseDto> assign(
             @PathVariable long id,
             @RequestBody issueAssignRequestDto request
@@ -78,7 +78,7 @@ public class issueControllers {
                 .status(HttpStatus.OK)
                 .body(response);
     }
-    @PatchMapping("/issues/{id}/status")
+    @PatchMapping("/issue/{id}/status")
     public ResponseEntity<issueStatusResponseDto> change_status(
             @PathVariable long id,
             @RequestBody issueStatusRequestDto request

@@ -12,15 +12,13 @@ import com.miniProjects.communityIssueReporter.Dtos.issueDtos.update.issueUpdate
 import com.miniProjects.communityIssueReporter.Entities.User;
 import com.miniProjects.communityIssueReporter.Entities.category;
 import com.miniProjects.communityIssueReporter.Entities.issue;
-import com.miniProjects.communityIssueReporter.Exceptions.NotAssignedToIssue;
-import com.miniProjects.communityIssueReporter.Exceptions.UserNotFound;
-import com.miniProjects.communityIssueReporter.Exceptions.categoryAlreadyExists;
-import com.miniProjects.communityIssueReporter.Exceptions.issueNotFound;
+import com.miniProjects.communityIssueReporter.Exceptions.*;
 import com.miniProjects.communityIssueReporter.Repositories.UserRepository;
 import com.miniProjects.communityIssueReporter.Repositories.categoryRepository;
 import com.miniProjects.communityIssueReporter.Repositories.issueRepository;
 import com.miniProjects.communityIssueReporter.enums.issueStatus;
 import jakarta.transaction.Transactional;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
 import org.springframework.security.core.Authentication;
@@ -29,7 +27,6 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.nio.channels.AcceptPendingException;
-import java.nio.file.AccessDeniedException;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -125,8 +122,34 @@ public class issueService {
     }
 
     public issueUpdateResponseDto update(long id, issueUpdateRequestDto request) {
+
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication == null ||
+                !authentication.isAuthenticated() ||
+                authentication instanceof AnonymousAuthenticationToken) {
+            throw new AuthenticationCredentialsNotFoundException(
+                    "User is not authenticated"
+            );
+        }
+        User User = UserRepository.findByEmail(authentication.getName())
+                .orElseThrow(() -> new UserNotFound("User not found"));
+
         issue issue = issueRepository.findById(id).
                 orElseThrow(()-> new issueNotFound("issue not found"));
+
+        if (issue.getUser().getId() != User.getId()) {
+            throw new AccessDeniedException(
+                    "You cannot update another citizen's issue"
+            );
+        }
+
+        if (issue.getStatus() != issueStatus.REPORTED) {
+            throw new InvalidIssueState(
+                    "Only reported issues can be edited"
+            );
+        }
 
         issue.setTitle(request.title());
         issue.setDescription(request.description());

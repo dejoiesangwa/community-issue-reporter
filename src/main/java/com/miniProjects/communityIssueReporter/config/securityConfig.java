@@ -70,14 +70,18 @@ public class securityConfig {
                                 HttpMethod.POST,
                                 "/api/auth/login",
                                 "/api/auth/register",
-                                "/api/auth/register-staff",
-                                "/api/auth/register-admin",
-                                "/api/category"
+                                "/api/auth/register-admin"
                         ).permitAll()
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/auth/register-staff",
+                                "/api/category"
+
+                        ).hasRole("ADMIN")
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/categories",
-                                "/api/issues/{id}"
+                                "/api/issue/{id}"
                         ).permitAll()
                         .requestMatchers(
                                 HttpMethod.DELETE,
@@ -86,7 +90,7 @@ public class securityConfig {
                         ).hasRole("ADMIN")
                         .requestMatchers(
                                 HttpMethod.PATCH,
-                                "/api/issues/{id}/assign"
+                                "/api/issue/{id}/assign"
                         ).hasRole("ADMIN")
                         .requestMatchers(
                                 HttpMethod.POST,
@@ -100,7 +104,7 @@ public class securityConfig {
                         .hasRole("ADMIN")
                         .requestMatchers(
                                 HttpMethod.PATCH,
-                                "/api/issues/{id}/status"
+                                "/api/issue/{id}/status"
                         )
                         .hasRole("STAFF")
                         .requestMatchers(
