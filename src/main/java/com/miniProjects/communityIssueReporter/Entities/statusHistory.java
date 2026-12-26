@@ -15,7 +15,7 @@ public class statusHistory {
     @JoinColumn(name="issue_id")
     private issue issue;
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false,name="old_status")
+    @Column(name="old_status")
     private issueStatus oldStatus;
     @Enumerated(EnumType.STRING)
     @Column(nullable = false,name = "new_status")
@@ -34,6 +34,10 @@ public class statusHistory {
         this.newStatus = newStatus;
         this.changedBy = changedBy;
         this.dateUpdated = dateUpdated;
+    }
+
+    public long getId() {
+        return id;
     }
 
     public issue getIssue() {
