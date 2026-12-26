@@ -122,6 +122,7 @@ public class issueService {
         issue issue = issueRepository.findById(id)
                         .orElseThrow(
                                 ()-> new issueNotFound("issue doen't exist"));
+        statusHistoryService.deleteForIssue(id);
         issueRepository.delete(issue);
     }
 
