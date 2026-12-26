@@ -38,11 +38,14 @@ public class issueService {
     private final UserRepository UserRepository;
     private final categoryRepository categoryRepository;
     private final issueRepository issueRepository;
+    private final statusHistoryService statusHistoryService;
 
-    public issueService(UserRepository UserRepository,categoryRepository categoryRepository,issueRepository issueRepository) {
+    public issueService(UserRepository UserRepository,categoryRepository categoryRepository,issueRepository issueRepository,
+                        statusHistoryService statusHistoryService) {
         this.UserRepository = UserRepository;
         this.categoryRepository = categoryRepository;
         this.issueRepository = issueRepository;
+        this.statusHistoryService = statusHistoryService;
     }
 
     public issueCreationResponseDto create(issueCreationRequestDto request) {
@@ -68,6 +71,7 @@ public class issueService {
         issue.setDateReported(LocalDate.now());
         issue.setStatus(issueStatus.REPORTED);
         issue savedIssue = issueRepository.save(issue);
+        statusHistoryService.record(savedIssue, null, issueStatus.REPORTED, User, null);
 
         return new issueCreationResponseDto(
                 savedIssue.getId(),
