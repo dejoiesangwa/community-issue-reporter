@@ -3,7 +3,7 @@ package com.miniProjects.communityIssueReporter.Entities;
 import com.miniProjects.communityIssueReporter.enums.issueStatus;
 import jakarta.persistence.*;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name= "status_history")
@@ -23,17 +23,20 @@ public class statusHistory {
     @ManyToOne(optional = false)
     @JoinColumn(name= "user_id")
     private User changedBy;
-    private LocalDate dateUpdated;
+    @Column(name = "date_updated", nullable = false, updatable = false)
+    private LocalDateTime dateUpdated;
+    private String resolution;
 
     public statusHistory() {
     }
 
-    public statusHistory(issue issue, issueStatus oldStatus, issueStatus newStatus, User changedBy, LocalDate dateUpdated) {
+    public statusHistory(issue issue, issueStatus oldStatus, issueStatus newStatus, User changedBy, LocalDateTime dateUpdated, String resolution) {
         this.issue = issue;
         this.oldStatus = oldStatus;
         this.newStatus = newStatus;
         this.changedBy = changedBy;
         this.dateUpdated = dateUpdated;
+        this.resolution = resolution;
     }
 
     public long getId() {
@@ -72,11 +75,19 @@ public class statusHistory {
         this.changedBy = changedBy;
     }
 
-    public LocalDate getDateUpdated() {
+    public LocalDateTime getDateUpdated() {
         return dateUpdated;
     }
 
-    public void setDateUpdated(LocalDate dateUpdated) {
+    public void setDateUpdated(LocalDateTime dateUpdated) {
         this.dateUpdated = dateUpdated;
+    }
+
+    public String getResolution() {
+        return resolution;
+    }
+
+    public void setResolution(String resolution) {
+        this.resolution = resolution;
     }
 }
