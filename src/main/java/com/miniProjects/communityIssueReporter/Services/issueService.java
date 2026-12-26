@@ -172,8 +172,25 @@ public class issueService {
     }
 
     public issueAssignResponseDto assign(long id, issueAssignRequestDto request) {
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null || !authentication.isAuthenticated()
+                || authentication instanceof AnonymousAuthenticationToken) {
+            throw new AuthenticationCredentialsNotFoundException("Login required");
+        }
+
+        User admin = UserRepository.findByEmail(authentication.getName())
+                .orElseThrow(() -> new UserNotFound("Admin not found"));
+
+        if (admin.getRole() != role.ADMIN) {
+            throw new AccessDeniedException("Only admins can assign issues");
+        }
+
         issue issue = issueRepository.findById(id).
                 orElseThrow(()-> new issueNotFound("issue not found"));
+        if (issue.getStatus() != issueStatus.REPORTED) {
+            throw new InvalidIssueState("Only reported issues can be assigned");
+        }
         User staff = UserRepository.findById(request.staff_id()).
                 orElseThrow(()-> new UserNotFound("USER not found"));
         if (staff.getRole() != role.STAFF) {
@@ -181,8 +198,10 @@ public class issueService {
                     "The selected user is not a staff member"
             );
         }
+        issueStatus oldStatus = issue.getStatus();
         issue.setStaff(staff);
         issue.setStatus(issueStatus.ASSIGNED);
+        statusHistoryService.record(issue, oldStatus, issueStatus.ASSIGNED, admin, null);
         return new issueAssignResponseDto(
                 issue.getId(),
                 toUserDto(issue.getUser()),
