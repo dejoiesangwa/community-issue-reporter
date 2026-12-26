@@ -233,7 +233,40 @@ public class issueService {
         if(issue.getStaff() == null || issue.getStaff().getId() != User.getId()){
             throw new NotAssignedToIssue("You are not assigned to this issue therefore you cant work on it");
         }
-        issue.setStatus(request.status());
+        issueStatus oldStatus = issue.getStatus();
+        issueStatus newStatus = request.status();
+
+        boolean valid = (oldStatus == issueStatus.ASSIGNED
+                && newStatus == issueStatus.PROGRESS)
+                || (oldStatus == issueStatus.PROGRESS
+                && newStatus == issueStatus.RESOLVED)
+                || (oldStatus == issueStatus.RESOLVED
+                && newStatus == issueStatus.CLOSED);
+
+        if (!valid) {
+            throw new InvalidIssueState("Invalid status change");
+        }
+
+        String resolution = request.resolution();
+
+        if (newStatus == issueStatus.RESOLVED) {
+            if (resolution == null || resolution.isBlank()) {
+                throw new InvalidIssueState("Provide resolution details");
+            }
+        } else if (newStatus == issueStatus.CLOSED) {
+            if (!statusHistoryService.hasResolution(id)) {
+                if (resolution == null || resolution.isBlank()) {
+                    throw new InvalidIssueState("Provide resolution before closing");
+                }
+            } else {
+                resolution = null;
+            }
+        } else {
+            resolution = null;
+        }
+
+        issue.setStatus(newStatus);
+        statusHistoryService.record(issue, oldStatus, newStatus, User, resolution);
         return new issueStatusResponseDto(
                 issue.getId(),
                 toUserDto(issue.getUser()),
