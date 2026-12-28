@@ -51,6 +51,11 @@ public class authControllers {
                 .body(response);
     }
 
+    @GetMapping("/me")
+    public ResponseEntity<UserResponseDto> getCurrentUser() {
+        return ResponseEntity.ok(UserService.getCurrentUser());
+    }
+
     @PostMapping("/login")
     public ResponseEntity<loginResponseDto> login( @Valid @RequestBody loginRequestDto request) {
         loginResponseDto response = UserService.login(request);
