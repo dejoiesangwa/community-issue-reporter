@@ -97,7 +97,8 @@ public class securityConfig {
                         ).hasRole("CITIZEN")
                         .requestMatchers(
                                 HttpMethod.GET,
-                                "/api/users"
+                                "/api/users",
+                                "/api/issues"
                         )
                         .hasRole("ADMIN")
                         .requestMatchers(
@@ -121,7 +122,6 @@ public class securityConfig {
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/issue/{id}/comments",
-                                "/api/issues",
                                 "/api/issue/{id}"
                         ).authenticated()
                         .anyRequest().authenticated()
