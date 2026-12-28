@@ -2,6 +2,8 @@ package com.miniProjects.communityIssueReporter.Services;
 
 import com.miniProjects.communityIssueReporter.Dtos.categoryDto.creation.categoryCreationRequestDto;
 import com.miniProjects.communityIssueReporter.Dtos.categoryDto.creation.categoryCreationResponseDto;
+import com.miniProjects.communityIssueReporter.Dtos.categoryDto.update.categoryUpdateRequestDto;
+import com.miniProjects.communityIssueReporter.Dtos.categoryDto.update.categoryUpdateResponseDto;
 import com.miniProjects.communityIssueReporter.Entities.category;
 import com.miniProjects.communityIssueReporter.Exceptions.categoryAlreadyExists;
 import com.miniProjects.communityIssueReporter.Exceptions.categoryAlreadyInUse;
@@ -38,6 +40,18 @@ public class categoryService {
                 savedCategory.getTitle(),
                 savedCategory.getDescription()
         );
+    }
+
+    public categoryUpdateResponseDto update(long id, categoryUpdateRequestDto request) {
+        category category = categoryRepository.findById(id)
+                .orElseThrow(() -> new categoryDoesntExists("Category not found"));
+        if (categoryRepository.existsByTitleAndIdNot(request.title(), id)) {
+            throw new categoryAlreadyExists("The category title already exists");
+        }
+        category.setTitle(request.title());
+        category.setDescription(request.description());
+        return new categoryUpdateResponseDto(
+                category.getId(), category.getTitle(), category.getDescription());
     }
 
     public List<category> getAllCategories() {
