@@ -7,6 +7,7 @@ import com.miniProjects.communityIssueReporter.Dtos.login.loginRequestDto;
 import com.miniProjects.communityIssueReporter.Dtos.login.loginResponseDto;
 import com.miniProjects.communityIssueReporter.Entities.User;
 import com.miniProjects.communityIssueReporter.Exceptions.UserAlreadyExists;
+import com.miniProjects.communityIssueReporter.Exceptions.UserNotFound;
 import com.miniProjects.communityIssueReporter.Repositories.UserRepository;
 import com.miniProjects.communityIssueReporter.enums.role;
 import jakarta.transaction.Transactional;
@@ -14,6 +15,7 @@ import jakarta.validation.Valid;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -69,6 +71,18 @@ public class AuthService {
                         user.getEmail(),
                         user.getRole()
                 ));
+    }
+
+    public UserResponseDto getCurrentUser() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null || !authentication.isAuthenticated()
+                || authentication instanceof AnonymousAuthenticationToken) {
+            throw new AuthenticationCredentialsNotFoundException("Login required");
+        }
+        User user = UserRepository.findByEmail(authentication.getName())
+                .orElseThrow(() -> new UserNotFound("User not found"));
+        return new UserResponseDto(user.getId(), user.getFirstName(),
+                user.getLastName(), user.getEmail(), user.getRole());
     }
 
     public UserCreationResponseDto registerStaff(@Valid UserCreationRequestDto request) {
