@@ -7,16 +7,10 @@ import com.miniProjects.communityIssueReporter.Dtos.issueDtos.issueCreation.issu
 import com.miniProjects.communityIssueReporter.Entities.User;
 import com.miniProjects.communityIssueReporter.Entities.comment;
 import com.miniProjects.communityIssueReporter.Entities.issue;
-import com.miniProjects.communityIssueReporter.Exceptions.UserNotFound;
 import com.miniProjects.communityIssueReporter.Exceptions.issueNotFound;
-import com.miniProjects.communityIssueReporter.Repositories.UserRepository;
 import com.miniProjects.communityIssueReporter.Repositories.commentRepository;
 import com.miniProjects.communityIssueReporter.Repositories.issueRepository;
 import jakarta.transaction.Transactional;
-import org.springframework.security.authentication.AnonymousAuthenticationToken;
-import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -26,13 +20,11 @@ import java.util.List;
 public class commentService {
     private final commentRepository commentRepository;
     private final issueRepository issueRepository;
-    private final UserRepository UserRepository;
     private final issueAccessService issueAccessService;
 
-    public commentService(commentRepository commentRepository,issueRepository issueRepository,UserRepository UserRepository, issueAccessService issueAccessService) {
+    public commentService(commentRepository commentRepository,issueRepository issueRepository, issueAccessService issueAccessService) {
         this.commentRepository = commentRepository;
         this.issueRepository = issueRepository;
-        this.UserRepository = UserRepository;
         this.issueAccessService = issueAccessService;
     }
     @Transactional
@@ -40,14 +32,9 @@ public class commentService {
         issue issue = issueRepository.findById(id)
                 .orElseThrow(()-> new issueNotFound("issue not found"));
 
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if(authentication == null|| !authentication.isAuthenticated() ||
-        authentication instanceof AnonymousAuthenticationToken){
-            throw new AuthenticationCredentialsNotFoundException("user not authenticated");
-        }
-        String email = authentication.getName();
-        User User = UserRepository.findByEmail(email)
-                .orElseThrow(()-> new UserNotFound("User not found"));
+        User User = issueAccessService.currentUser();
+        issueAccessService.checkAccess(issue, User);
+
         comment comment = new comment();
         comment.setCommentDate(LocalDate.now());
         comment.setcommenter(User);
