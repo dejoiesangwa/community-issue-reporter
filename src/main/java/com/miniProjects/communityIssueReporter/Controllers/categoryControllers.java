@@ -2,6 +2,8 @@ package com.miniProjects.communityIssueReporter.Controllers;
 
 import com.miniProjects.communityIssueReporter.Dtos.categoryDto.creation.categoryCreationRequestDto;
 import com.miniProjects.communityIssueReporter.Dtos.categoryDto.creation.categoryCreationResponseDto;
+import com.miniProjects.communityIssueReporter.Dtos.categoryDto.update.categoryUpdateRequestDto;
+import com.miniProjects.communityIssueReporter.Dtos.categoryDto.update.categoryUpdateResponseDto;
 import com.miniProjects.communityIssueReporter.Entities.category;
 import com.miniProjects.communityIssueReporter.Services.categoryService;
 import jakarta.validation.Valid;
@@ -36,6 +38,12 @@ public class categoryControllers {
                 .status(HttpStatus.OK)
                 .body(categoryService.getAllCategories());
     }
+    @PutMapping("/category/{id}")
+    public ResponseEntity<categoryUpdateResponseDto> update(
+            @PathVariable long id, @Valid @RequestBody categoryUpdateRequestDto request) {
+        return ResponseEntity.ok(categoryService.update(id, request));
+    }
+
     @DeleteMapping("/category/{id}")
     public ResponseEntity<Void> DeleteCategory(
             @PathVariable long id
