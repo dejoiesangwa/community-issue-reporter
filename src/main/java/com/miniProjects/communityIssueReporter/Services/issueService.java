@@ -15,6 +15,7 @@ import com.miniProjects.communityIssueReporter.Entities.issue;
 import com.miniProjects.communityIssueReporter.Exceptions.*;
 import com.miniProjects.communityIssueReporter.Repositories.UserRepository;
 import com.miniProjects.communityIssueReporter.Repositories.categoryRepository;
+import com.miniProjects.communityIssueReporter.Repositories.commentRepository;
 import com.miniProjects.communityIssueReporter.Repositories.issueRepository;
 import com.miniProjects.communityIssueReporter.enums.issueStatus;
 import com.miniProjects.communityIssueReporter.enums.role;
@@ -40,14 +41,16 @@ public class issueService {
     private final issueRepository issueRepository;
     private final statusHistoryService statusHistoryService;
     private final issueAccessService issueAccessService;
+    private final commentRepository commentRepository;
 
     public issueService(UserRepository UserRepository,categoryRepository categoryRepository,issueRepository issueRepository,
-                        statusHistoryService statusHistoryService, issueAccessService issueAccessService) {
+                        statusHistoryService statusHistoryService, issueAccessService issueAccessService, commentRepository commentRepository) {
         this.UserRepository = UserRepository;
         this.categoryRepository = categoryRepository;
         this.issueRepository = issueRepository;
         this.statusHistoryService = statusHistoryService;
         this.issueAccessService = issueAccessService;
+        this.commentRepository = commentRepository;
     }
 
     public issueCreationResponseDto create(issueCreationRequestDto request) {
@@ -126,6 +129,7 @@ public class issueService {
         issue issue = issueRepository.findById(id)
                         .orElseThrow(
                                 ()-> new issueNotFound("issue doen't exist"));
+        commentRepository.deleteByIssue_Id(id);
         statusHistoryService.deleteForIssue(id);
         issueRepository.delete(issue);
     }
