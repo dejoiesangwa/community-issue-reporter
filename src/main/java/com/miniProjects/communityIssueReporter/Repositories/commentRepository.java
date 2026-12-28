@@ -9,4 +9,5 @@ import java.util.List;
 @Repository
 public interface commentRepository extends JpaRepository<comment, Long>{
     List<comment> findByIssueId(Long id);
+    void deleteByIssue_Id(long issueId);
 }
