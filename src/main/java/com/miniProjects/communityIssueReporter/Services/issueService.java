@@ -39,13 +39,15 @@ public class issueService {
     private final categoryRepository categoryRepository;
     private final issueRepository issueRepository;
     private final statusHistoryService statusHistoryService;
+    private final issueAccessService issueAccessService;
 
     public issueService(UserRepository UserRepository,categoryRepository categoryRepository,issueRepository issueRepository,
-                        statusHistoryService statusHistoryService) {
+                        statusHistoryService statusHistoryService, issueAccessService issueAccessService) {
         this.UserRepository = UserRepository;
         this.categoryRepository = categoryRepository;
         this.issueRepository = issueRepository;
         this.statusHistoryService = statusHistoryService;
+        this.issueAccessService = issueAccessService;
     }
 
     public issueCreationResponseDto create(issueCreationRequestDto request) {
@@ -103,8 +105,10 @@ public class issueService {
     }
 
     public issueCreationResponseDto getIssueById(long id) {
+        User user = issueAccessService.currentUser();
         issue issue = issueRepository.findById(id).
                 orElseThrow(()-> new issueNotFound("issue not found"));
+        issueAccessService.checkAccess(issue, user);
                 return new issueCreationResponseDto(
                         issue.getId(),
                         toUserDto(issue.getUser()),
