@@ -27,11 +27,13 @@ public class commentService {
     private final commentRepository commentRepository;
     private final issueRepository issueRepository;
     private final UserRepository UserRepository;
+    private final issueAccessService issueAccessService;
 
-    public commentService(commentRepository commentRepository,issueRepository issueRepository,UserRepository UserRepository) {
+    public commentService(commentRepository commentRepository,issueRepository issueRepository,UserRepository UserRepository, issueAccessService issueAccessService) {
         this.commentRepository = commentRepository;
         this.issueRepository = issueRepository;
         this.UserRepository = UserRepository;
+        this.issueAccessService = issueAccessService;
     }
     @Transactional
     public commentResponseDto  addComment(long id, commentRequestDto request){
@@ -73,9 +75,10 @@ public class commentService {
         );
     }
     public List<commentResponseDto> getComments(long id){
-        if (!issueRepository.existsById(id)) {
-            throw new issueNotFound("Issue not found");
-        }
+        User user = issueAccessService.currentUser();
+        issue issue = issueRepository.findById(id)
+                .orElseThrow(() -> new issueNotFound("Issue not found"));
+        issueAccessService.checkAccess(issue, user);
         return commentRepository.findByIssueId(id)
                 .stream()
                 .map(comment -> new commentResponseDto(
