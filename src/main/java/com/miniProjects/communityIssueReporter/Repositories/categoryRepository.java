@@ -10,4 +10,5 @@ import java.util.Optional;
 public interface categoryRepository extends JpaRepository<category,Long> {
     Optional<category> findById(long id);
     boolean existsByTitle(String title);
+    boolean existsByTitleAndIdNot(String title, long id);
 }
