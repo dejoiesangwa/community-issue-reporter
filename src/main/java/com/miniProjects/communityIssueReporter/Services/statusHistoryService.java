@@ -4,19 +4,11 @@ import com.miniProjects.communityIssueReporter.Dtos.statusHistoryDtos.statusHist
 import com.miniProjects.communityIssueReporter.Entities.User;
 import com.miniProjects.communityIssueReporter.Entities.issue;
 import com.miniProjects.communityIssueReporter.Entities.statusHistory;
-import com.miniProjects.communityIssueReporter.Exceptions.UserNotFound;
 import com.miniProjects.communityIssueReporter.Exceptions.issueNotFound;
-import com.miniProjects.communityIssueReporter.Repositories.UserRepository;
 import com.miniProjects.communityIssueReporter.Repositories.issueRepository;
 import com.miniProjects.communityIssueReporter.Repositories.statusHistoryRepository;
 import com.miniProjects.communityIssueReporter.enums.issueStatus;
-import com.miniProjects.communityIssueReporter.enums.role;
 import jakarta.transaction.Transactional;
-import org.springframework.security.access.AccessDeniedException;
-import org.springframework.security.authentication.AnonymousAuthenticationToken;
-import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -28,13 +20,13 @@ public class statusHistoryService {
     private final statusHistoryRepository history;
 
     private final issueRepository issueRepository;
-    private final UserRepository UserRepository;
+    private final issueAccessService issueAccessService;
 
     public statusHistoryService(statusHistoryRepository history,
-            issueRepository issueRepository, UserRepository UserRepository) {
+            issueRepository issueRepository, issueAccessService issueAccessService) {
         this.history = history;
         this.issueRepository = issueRepository;
-        this.UserRepository = UserRepository;
+        this.issueAccessService = issueAccessService;
     }
 
     public void record(issue issue, issueStatus oldStatus,
@@ -52,27 +44,10 @@ public class statusHistoryService {
         history.deleteByIssue_Id(id);
     }
     public List<statusHistoryResponseDto> getHistory(long id) {
-        Authentication authentication =
-                SecurityContextHolder.getContext().getAuthentication();
-
-        if (authentication == null || !authentication.isAuthenticated()
-                || authentication instanceof AnonymousAuthenticationToken) {
-            throw new AuthenticationCredentialsNotFoundException("Login required");
-        }
-
-        User user = UserRepository.findByEmail(authentication.getName())
-                .orElseThrow(() -> new UserNotFound("User not found"));
-
+        User user = issueAccessService.currentUser();
         issue issue = issueRepository.findById(id)
                 .orElseThrow(() -> new issueNotFound("Issue not found"));
-
-        boolean owner = issue.getUser().getId() == user.getId();
-        boolean assigned = issue.getStaff() != null
-                && issue.getStaff().getId() == user.getId();
-
-        if (user.getRole() != role.ADMIN && !owner && !assigned) {
-            throw new AccessDeniedException("You cannot view this history");
-        }
+        issueAccessService.checkAccess(issue, user);
 
         return history.findByIssue_IdOrderByDateUpdatedAscIdAsc(id)
                 .stream()
