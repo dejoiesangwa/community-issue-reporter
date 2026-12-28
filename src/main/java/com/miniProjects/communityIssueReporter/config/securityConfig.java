@@ -88,6 +88,10 @@ public class securityConfig {
                                 "/api/category/{id}"
                         ).hasRole("ADMIN")
                         .requestMatchers(
+                                HttpMethod.PUT,
+                                "/api/category/{id}"
+                        ).hasRole("ADMIN")
+                        .requestMatchers(
                                 HttpMethod.PATCH,
                                 "/api/issue/{id}/assign"
                         ).hasRole("ADMIN")
