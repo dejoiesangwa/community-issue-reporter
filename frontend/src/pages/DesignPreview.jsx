@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "../styles/preview.css";
+import TextArea from "../components/TextArea.jsx";
 import SelectField from "../components/SelectField.jsx";
 import TextField from "../components/TextField.jsx";
 import Card from "../components/Card.jsx";
@@ -9,6 +10,7 @@ import Brand from "../components/Brand.jsx";
 function DesignPreview() {
     const [title, setTitle] = useState("");
     const [category, setCategory] = useState("");
+    const [description, setDescription] = useState("");
     return (
         <div className="preview-page">
             <header className="preview-header">
@@ -60,6 +62,13 @@ function DesignPreview() {
                                     { id: 2, title: "Public lighting" },
                                     { id: 3, title: "Waste management" }
                                 ]}
+                            />
+                            <TextArea
+                                id="issue-description"
+                                label="Description"
+                                value={description}
+                                onChange={event => setDescription(event.target.value)}
+                                placeholder="Explain what happened and where."
                             />
                         </div>
                     </Card>

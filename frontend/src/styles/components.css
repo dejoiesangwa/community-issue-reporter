@@ -94,3 +94,8 @@
     display: grid;
     gap: 16px;
 }
+
+.form-field textarea {
+    min-height: 104px;
+    resize: vertical;
+}
