@@ -54,3 +54,10 @@
     cursor: not-allowed;
     box-shadow: none;
 }
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow);
+}
