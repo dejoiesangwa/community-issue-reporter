@@ -14,6 +14,26 @@ function DesignPreview() {
     const [title, setTitle] = useState("");
     const [category, setCategory] = useState("");
     const [description, setDescription] = useState("");
+    const [location, setLocation] = useState("");
+    const [message, setMessage] = useState(null);
+    const [buttonMessage, setButtonMessage] = useState("");
+
+    function handleSubmit(event) {
+        event.preventDefault();
+        if (!title.trim() || !category || !description.trim() || !location.trim()) {
+            setMessage({ type: "error", text: "Please fill in the title, category, description and location." });
+            return;
+        }
+        setMessage({ type: "success", text: "Form preview submitted. No report has been saved." });
+    }
+
+    function resetForm() {
+        setTitle("");
+        setCategory("");
+        setDescription("");
+        setLocation("");
+        setMessage(null);
+    }
     return (
         <div className="preview-page">
             <header className="preview-header">
@@ -39,15 +59,16 @@ function DesignPreview() {
                         <h2>Buttons</h2>
                         <p>Primary and secondary actions share a consistent style.</p>
                         <div className="preview-row">
-                            <Button>Primary action</Button>
-                            <Button variant="secondary">Secondary action</Button>
+                            <Button onClick={() => setButtonMessage("Primary button clicked.")}>Primary action</Button>
+                            <Button variant="secondary" onClick={() => setButtonMessage("Secondary button clicked.")}>Secondary action</Button>
                             <Button disabled>Disabled</Button>
                         </div>
+                        {buttonMessage && <p className="button-feedback" role="status">{buttonMessage}</p>}
                     </Card>
                     <Card className="preview-section">
                         <h2>Report form</h2>
                         <p>Preview the fields that citizens will use to describe a local issue.</p>
-                        <div className="form-stack">
+                        <form className="form-stack" onSubmit={handleSubmit}>
                             <TextField
                                 id="issue-title"
                                 label="Issue title"
@@ -73,7 +94,19 @@ function DesignPreview() {
                                 onChange={event => setDescription(event.target.value)}
                                 placeholder="Explain what happened and where."
                             />
-                        </div>
+                            <TextField
+                                id="issue-location"
+                                label="Location"
+                                value={location}
+                                onChange={event => setLocation(event.target.value)}
+                                placeholder="e.g. Main Street"
+                            />
+                            <div className="preview-row">
+                                <Button type="submit">Preview submission</Button>
+                                <Button variant="secondary" onClick={resetForm}>Reset</Button>
+                            </div>
+                            {message && <FeedbackMessage type={message.type}>{message.text}</FeedbackMessage>}
+                        </form>
                     </Card>
                     <Card className="preview-section">
                         <h2>Issue status</h2>
