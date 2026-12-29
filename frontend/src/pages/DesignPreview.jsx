@@ -1,9 +1,12 @@
+import { useState } from "react";
 import "../styles/preview.css";
+import TextField from "../components/TextField.jsx";
 import Card from "../components/Card.jsx";
 import Button from "../components/Button.jsx";
 import Brand from "../components/Brand.jsx";
 
 function DesignPreview() {
+    const [title, setTitle] = useState("");
     return (
         <div className="preview-page">
             <header className="preview-header">
@@ -32,6 +35,19 @@ function DesignPreview() {
                             <Button>Primary action</Button>
                             <Button variant="secondary">Secondary action</Button>
                             <Button disabled>Disabled</Button>
+                        </div>
+                    </Card>
+                    <Card className="preview-section">
+                        <h2>Report form</h2>
+                        <p>Preview the fields that citizens will use to describe a local issue.</p>
+                        <div className="form-stack">
+                            <TextField
+                                id="issue-title"
+                                label="Issue title"
+                                value={title}
+                                onChange={event => setTitle(event.target.value)}
+                                placeholder="e.g. Broken streetlight"
+                            />
                         </div>
                     </Card>
                     {/* Shared components are rendered here as we build them. */}
