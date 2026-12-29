@@ -55,7 +55,7 @@ function DesignPreview() {
                     </div>
                 </section>
                 <div className="preview-grid">
-                    <Card className="preview-section">
+                    <Card className="preview-section preview-buttons">
                         <h2>Buttons</h2>
                         <p>Primary and secondary actions share a consistent style.</p>
                         <div className="preview-row">
@@ -65,7 +65,7 @@ function DesignPreview() {
                         </div>
                         {buttonMessage && <p className="button-feedback" role="status">{buttonMessage}</p>}
                     </Card>
-                    <Card className="preview-section">
+                    <Card className="preview-section preview-form">
                         <h2>Report form</h2>
                         <p>Preview the fields that citizens will use to describe a local issue.</p>
                         <form className="form-stack" onSubmit={handleSubmit}>
@@ -108,7 +108,7 @@ function DesignPreview() {
                             {message && <FeedbackMessage type={message.type}>{message.text}</FeedbackMessage>}
                         </form>
                     </Card>
-                    <Card className="preview-section">
+                    <Card className="preview-section preview-status">
                         <h2>Issue status</h2>
                         <p>Status colors match the five values used by Spring Boot.</p>
                         <div className="preview-row">
@@ -123,7 +123,7 @@ function DesignPreview() {
                             <StatusProgress status="PROGRESS" />
                         </div>
                     </Card>
-                    <Card className="preview-section">
+                    <Card className="preview-section preview-feedback">
                         <h2>Feedback messages</h2>
                         <p>Show clear confirmation or useful error information.</p>
                         <div className="form-stack">
@@ -131,7 +131,6 @@ function DesignPreview() {
                             <FeedbackMessage type="error">Please complete the required fields.</FeedbackMessage>
                         </div>
                     </Card>
-                    {/* Shared components are rendered here as we build them. */}
                 </div>
             </main>
         </div>

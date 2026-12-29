@@ -87,8 +87,15 @@
 .preview-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "buttons form" "status form" "feedback form";
+    align-items: start;
     gap: 20px;
 }
+
+.preview-buttons { grid-area: buttons; }
+.preview-form { grid-area: form; align-self: stretch; }
+.preview-status { grid-area: status; }
+.preview-feedback { grid-area: feedback; }
 
 .preview-section {
     padding: 24px;
@@ -125,4 +132,53 @@
     margin-top: 14px;
     margin-bottom: 0;
     font-size: 0.85rem;
+}
+
+@media (max-width: 800px) {
+    .preview-intro {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 30px;
+    }
+
+    .palette {
+        justify-content: flex-start;
+    }
+
+    .preview-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: "buttons" "form" "status" "feedback";
+    }
+}
+
+@media (max-width: 480px) {
+    .preview-header {
+        padding: 18px 16px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .preview-main {
+        padding: 12px 16px 40px;
+    }
+
+    .preview-intro {
+        padding: 24px;
+    }
+
+    .preview-section {
+        padding: 18px;
+    }
+
+    .status-progress {
+        gap: 4px;
+    }
+
+    .status-progress li:not(:last-child)::after {
+        width: calc(100% + 4px);
+    }
+
+    .status-progress li {
+        font-size: 0.68rem;
+    }
 }
