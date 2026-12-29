@@ -181,3 +181,21 @@
 .status-progress .current .progress-dot {
     box-shadow: 0 0 0 4px var(--primary-light);
 }
+
+.feedback-message {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 11px;
+    font-size: 0.9rem;
+    font-weight: 550;
+}
+
+.feedback-success {
+    color: var(--green);
+    background: var(--green-light);
+}
+
+.feedback-error {
+    color: var(--red);
+    background: var(--red-light);
+}

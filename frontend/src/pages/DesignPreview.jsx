@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "../styles/preview.css";
+import FeedbackMessage from "../components/FeedbackMessage.jsx";
 import StatusProgress from "../components/StatusProgress.jsx";
 import StatusBadge from "../components/StatusBadge.jsx";
 import TextArea from "../components/TextArea.jsx";
@@ -87,6 +88,14 @@ function DesignPreview() {
                         <div className="progress-example">
                             <h3>Broken streetlight</h3>
                             <StatusProgress status="PROGRESS" />
+                        </div>
+                    </Card>
+                    <Card className="preview-section">
+                        <h2>Feedback messages</h2>
+                        <p>Show clear confirmation or useful error information.</p>
+                        <div className="form-stack">
+                            <FeedbackMessage type="success">Your report was submitted successfully.</FeedbackMessage>
+                            <FeedbackMessage type="error">Please complete the required fields.</FeedbackMessage>
                         </div>
                     </Card>
                     {/* Shared components are rendered here as we build them. */}
