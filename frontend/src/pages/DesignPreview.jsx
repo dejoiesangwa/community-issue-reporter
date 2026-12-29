@@ -1,0 +1,32 @@
+import "../styles/preview.css";
+
+function DesignPreview() {
+    return (
+        <div className="preview-page">
+            <header className="preview-header">
+                <span className="preview-brand">CommunityPulse</span>
+                <span className="preview-label">Design preview</span>
+            </header>
+
+            <main className="preview-main">
+                <section className="preview-intro">
+                    <div>
+                        <p className="preview-kicker">COMMUNITYPULSE</p>
+                        <h1>Building a clearer way to report local issues.</h1>
+                        <p>Our shared colors, components and styles for the upcoming website.</p>
+                    </div>
+                    <div className="palette" aria-label="CommunityPulse main colors">
+                        <div><span className="swatch swatch-blue"></span><span>Primary</span></div>
+                        <div><span className="swatch swatch-navy"></span><span>Navy</span></div>
+                        <div><span className="swatch swatch-light"></span><span>Canvas</span></div>
+                    </div>
+                </section>
+                <div className="preview-grid">
+                    {/* Shared components are rendered here as we build them. */}
+                </div>
+            </main>
+        </div>
+    );
+}
+
+export default DesignPreview;

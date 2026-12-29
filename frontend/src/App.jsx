@@ -1,10 +1,7 @@
+import DesignPreview from "./pages/DesignPreview.jsx";
+
 function App() {
-    return (
-        <main>
-            <h1>CommunityPulse</h1>
-            <p>Report local issues and follow their progress.</p>
-        </main>
-    );
+    return <DesignPreview />;
 }
 
 export default App;
