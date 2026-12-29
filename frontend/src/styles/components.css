@@ -124,3 +124,60 @@
 .status-badge-progress { color: var(--amber); background: var(--amber-light); }
 .status-badge-resolved { color: var(--green); background: var(--green-light); }
 .status-badge-closed { color: var(--muted); background: #edf0f4; }
+
+.status-progress {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.status-progress li {
+    display: grid;
+    gap: 8px;
+    text-align: center;
+    font-size: 0.73rem;
+    color: var(--muted);
+    position: relative;
+}
+
+.progress-dot {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #cbd5e3;
+    border-radius: 50%;
+    background: white;
+    margin: 0 auto;
+    z-index: 1;
+}
+
+.status-progress li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: calc(100% + 8px);
+    height: 2px;
+    background: #dfe6f0;
+}
+
+.status-progress .complete .progress-dot,
+.status-progress .current .progress-dot {
+    border-color: var(--primary);
+    background: var(--primary);
+}
+
+.status-progress li.complete:not(:last-child)::after {
+    background: var(--primary);
+}
+
+.status-progress .current {
+    color: var(--primary-dark);
+    font-weight: 650;
+}
+
+.status-progress .current .progress-dot {
+    box-shadow: 0 0 0 4px var(--primary-light);
+}

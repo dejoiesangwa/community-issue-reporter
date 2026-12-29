@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "../styles/preview.css";
+import StatusProgress from "../components/StatusProgress.jsx";
 import StatusBadge from "../components/StatusBadge.jsx";
 import TextArea from "../components/TextArea.jsx";
 import SelectField from "../components/SelectField.jsx";
@@ -82,6 +83,10 @@ function DesignPreview() {
                             <StatusBadge status="PROGRESS" />
                             <StatusBadge status="RESOLVED" />
                             <StatusBadge status="CLOSED" />
+                        </div>
+                        <div className="progress-example">
+                            <h3>Broken streetlight</h3>
+                            <StatusProgress status="PROGRESS" />
                         </div>
                     </Card>
                     {/* Shared components are rendered here as we build them. */}
