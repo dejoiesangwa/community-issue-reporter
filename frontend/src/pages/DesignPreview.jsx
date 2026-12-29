@@ -1,10 +1,11 @@
 import "../styles/preview.css";
+import Brand from "../components/Brand.jsx";
 
 function DesignPreview() {
     return (
         <div className="preview-page">
             <header className="preview-header">
-                <span className="preview-brand">CommunityPulse</span>
+                <Brand />
                 <span className="preview-label">Design preview</span>
             </header>
 
