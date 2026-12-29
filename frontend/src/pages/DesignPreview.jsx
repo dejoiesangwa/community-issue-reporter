@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "../styles/preview.css";
+import StatusBadge from "../components/StatusBadge.jsx";
 import TextArea from "../components/TextArea.jsx";
 import SelectField from "../components/SelectField.jsx";
 import TextField from "../components/TextField.jsx";
@@ -70,6 +71,17 @@ function DesignPreview() {
                                 onChange={event => setDescription(event.target.value)}
                                 placeholder="Explain what happened and where."
                             />
+                        </div>
+                    </Card>
+                    <Card className="preview-section">
+                        <h2>Issue status</h2>
+                        <p>Status colors match the five values used by Spring Boot.</p>
+                        <div className="preview-row">
+                            <StatusBadge status="REPORTED" />
+                            <StatusBadge status="ASSIGNED" />
+                            <StatusBadge status="PROGRESS" />
+                            <StatusBadge status="RESOLVED" />
+                            <StatusBadge status="CLOSED" />
                         </div>
                     </Card>
                     {/* Shared components are rendered here as we build them. */}
