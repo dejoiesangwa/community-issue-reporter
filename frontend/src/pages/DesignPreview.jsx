@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "../styles/preview.css";
+import SelectField from "../components/SelectField.jsx";
 import TextField from "../components/TextField.jsx";
 import Card from "../components/Card.jsx";
 import Button from "../components/Button.jsx";
@@ -7,6 +8,7 @@ import Brand from "../components/Brand.jsx";
 
 function DesignPreview() {
     const [title, setTitle] = useState("");
+    const [category, setCategory] = useState("");
     return (
         <div className="preview-page">
             <header className="preview-header">
@@ -47,6 +49,17 @@ function DesignPreview() {
                                 value={title}
                                 onChange={event => setTitle(event.target.value)}
                                 placeholder="e.g. Broken streetlight"
+                            />
+                            <SelectField
+                                id="issue-category"
+                                label="Category"
+                                value={category}
+                                onChange={event => setCategory(event.target.value)}
+                                options={[
+                                    { id: 1, title: "Roads and infrastructure" },
+                                    { id: 2, title: "Public lighting" },
+                                    { id: 3, title: "Waste management" }
+                                ]}
                             />
                         </div>
                     </Card>
