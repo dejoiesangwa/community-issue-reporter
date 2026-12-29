@@ -1,4 +1,5 @@
 import "../styles/preview.css";
+import Button from "../components/Button.jsx";
 import Brand from "../components/Brand.jsx";
 
 function DesignPreview() {
@@ -23,6 +24,15 @@ function DesignPreview() {
                     </div>
                 </section>
                 <div className="preview-grid">
+                    <section className="preview-section">
+                        <h2>Buttons</h2>
+                        <p>Primary and secondary actions share a consistent style.</p>
+                        <div className="preview-row">
+                            <Button>Primary action</Button>
+                            <Button variant="secondary">Secondary action</Button>
+                            <Button disabled>Disabled</Button>
+                        </div>
+                    </section>
                     {/* Shared components are rendered here as we build them. */}
                 </div>
             </main>
