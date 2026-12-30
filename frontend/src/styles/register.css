@@ -1,0 +1,3 @@
+.name-fields { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.auth-form > small { color:var(--muted); font-size:.8rem; margin-top:-10px; }
+@media(max-width:420px) { .name-fields { grid-template-columns:1fr; } }
