@@ -1,0 +1,15 @@
+.landing-hero { display:grid; grid-template-columns:1.05fr 1fr; align-items:center; gap:64px; padding:88px 0 100px; }
+.landing-hero h1 { font-size:clamp(2.7rem,5vw,4.25rem); line-height:1.05; max-width:660px; margin-bottom:24px; }
+.landing-hero h1 span { color:var(--primary); }
+.landing-hero p { font-size:1.12rem; max-width:550px; }
+.hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:25px; }
+.hero-visual { background:linear-gradient(140deg,#e9efff,#c9dcff); min-height:405px; border-radius:36px; padding:46px 28px; display:grid; align-items:center; }
+.example-card { padding:28px; box-shadow:0 25px 60px #17377c20; }
+.example-top { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:20px; color:var(--muted); font-size:.85rem; }
+.example-card h2 { margin-bottom:8px; }
+.example-card p { font-size:.92rem; }
+.example-card hr { border:0; border-top:1px solid var(--border); margin:25px 0; }
+.example-assignee { display:flex; align-items:center; gap:10px; margin-top:26px; }
+.avatar { display:grid; place-items:center; border-radius:50%; background:var(--navy); color:white; width:38px; height:38px; font-size:.75rem; }
+.example-assignee small,.example-assignee strong { display:block; }
+.example-assignee small { color:var(--muted); }
