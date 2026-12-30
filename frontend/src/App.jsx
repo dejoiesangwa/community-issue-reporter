@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import DesignPreview from "./pages/DesignPreview.jsx";
 import LandingPage from "./pages/LandingPage.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
+import RegisterPage from "./pages/RegisterPage.jsx";
+import "./styles/register.css";
 
 function App() {
     const [route, setRoute] = useState(window.location.hash);
@@ -12,6 +15,8 @@ function App() {
         window.addEventListener("hashchange", handleRoute);
         return () => window.removeEventListener("hashchange", handleRoute);
     }, []);
+    if (route === "#/login") return <LoginPage />;
+    if (route === "#/register") return <RegisterPage />;
     if (route === "#/design") return <DesignPreview />;
     return <LandingPage />;
 }
