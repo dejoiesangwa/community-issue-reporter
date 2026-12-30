@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import DesignPreview from "./pages/DesignPreview.jsx";
+import LandingPage from "./pages/LandingPage.jsx";
 
 function App() {
     const [route, setRoute] = useState(window.location.hash);
@@ -11,6 +12,7 @@ function App() {
         window.addEventListener("hashchange", handleRoute);
         return () => window.removeEventListener("hashchange", handleRoute);
     }, []);
-    return <DesignPreview />;
+    if (route === "#/design") return <DesignPreview />;
+    return <LandingPage />;
 }
 export default App;
