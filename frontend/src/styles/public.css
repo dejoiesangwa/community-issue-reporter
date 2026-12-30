@@ -1,0 +1,8 @@
+.landing { max-width: 1320px; margin: auto; padding: 0 32px; }
+.public-header, .public-footer { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:22px 0; }
+.brand-link { text-decoration:none; }
+.public-header nav, .public-actions, .public-footer > div { display:flex; align-items:center; gap:24px; }
+.public-header nav a, .public-footer a, .text-link { text-decoration:none; color:var(--navy); font-weight:600; }
+a.button { display:inline-block; text-decoration:none; text-align:center; }
+.public-actions { gap:14px; }
+.public-footer { border-top:1px solid var(--border); margin-top:60px; color:var(--muted); }
