@@ -3,6 +3,7 @@ import DesignPreview from "./pages/DesignPreview.jsx";
 import LandingPage from "./pages/LandingPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
+import CitizenDashboard from "./pages/CitizenDashboard.jsx";
 import "./styles/register.css";
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
     if (route === "#/login") return <LoginPage />;
     if (route === "#/register") return <RegisterPage />;
     if (route === "#/design") return <DesignPreview />;
+    if (route === "#/citizen") return <CitizenDashboard />;
     return <LandingPage />;
 }
 export default App;
