@@ -1,0 +1,13 @@
+@media (max-width: 900px) {
+    .dashboard-shell { grid-template-columns: 1fr; }
+    .dashboard-sidebar { gap: 14px; padding: 18px; }
+    .dashboard-sidebar nav { display: flex; flex-wrap: wrap; }
+    .dashboard-sidebar-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .sidebar-help { display: none; }
+    .sidebar-profile { border: 0; padding: 0; }
+    .dashboard-main { padding: 24px; }
+}
+@media (max-width: 480px) {
+    .dashboard-main { padding: 16px; }
+    .dashboard-sidebar nav a, .dashboard-sidebar nav button { padding: 8px; }
+}
