@@ -11,13 +11,14 @@ npm install
 npm run dev
 ```
 
-Open the address displayed in the terminal. Use `npm run build` to check the production build.
+Open the address displayed in the terminal. Use `npm run build` to check the production build and `node --test src/data/dashboardData.test.js` to test the dashboard data.
 
 ## Project structure
 
 - `src/App.jsx` handles basic hash navigation.
 - `src/components/` contains shared interface components.
-- `src/pages/` contains the landing, login, registration and design preview pages.
+- `src/pages/` contains public pages and the citizen dashboard.
+- `src/data/` contains sample records and dashboard calculations.
 - `src/styles/` contains plain CSS.
 - `src/main.jsx` starts React.
 
@@ -29,8 +30,8 @@ The Spring Boot project remains in the repository root. Backend integration begi
 - [x] 2. Design foundation
 - [x] 3. Landing page
 - [x] 4. Login and registration forms
-- [ ] 5. Dashboard layout and navigation
-- [ ] 6. Citizen dashboard
+- [x] 5. Dashboard layout and navigation
+- [x] 6. Citizen dashboard
 - [ ] 7. Report issue page
 - [ ] 8. Citizen issue list, search, filter and edit
 - [ ] 9. Staff dashboard
@@ -43,6 +44,6 @@ The Spring Boot project remains in the repository root. Backend integration begi
 - [ ] 16. Responsive design review
 - [ ] 17. Final frontend review
 
-Last completed daily steps: 3 and 4 (2026-12-30). The landing page is the default route. Use #/login, #/register and #/design to open the other pages. The forms demonstrate local validation and submission feedback. Authentication and account creation will be connected during backend integration.
+Last completed daily steps: 5 and 6 (2027-01-01). Open #/citizen or follow the citizen dashboard preview link in the homepage footer. Counts and activity are calculated from sample records. Report creation and the full report list become available in steps 7 and 8. Authentication remains a frontend form preview.
 
-Next: dashboard layout and citizen dashboard.
+Next: report issue page and citizen issue list, search, filter and edit.
