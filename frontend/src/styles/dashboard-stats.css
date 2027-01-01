@@ -1,0 +1,9 @@
+.dashboard-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 24px; }
+.dashboard-stat { display: flex; align-items: center; gap: 15px; padding: 22px; }
+.stat-icon { display: grid; place-items: center; width: 46px; height: 46px; flex-shrink: 0; border-radius: 13px; font-size: 1.5rem; }
+.stat-blue { color: var(--primary); background: var(--primary-light); }
+.stat-amber { color: var(--amber); background: var(--amber-light); }
+.stat-green { color: var(--green); background: var(--green-light); }
+.dashboard-stat small { color: var(--muted); font-size: .85rem; display: block; }
+.dashboard-stat strong { display: block; font-size: 1.9rem; line-height: 1.2; }
+@media(max-width: 650px) { .dashboard-stats { grid-template-columns: 1fr; gap: 12px; } }
