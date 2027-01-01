@@ -1,0 +1,6 @@
+.dashboard-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 22px; margin-bottom: 28px; }
+.dashboard-heading h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 8px; }
+.dashboard-heading p { margin-bottom: 0; }
+.dashboard-eyebrow { color: var(--primary); font-size: .78rem; font-weight: 650; margin-bottom: 10px !important; }
+.dashboard-next { display: block; color: var(--muted); text-align: center; margin-top: 6px; font-size: .73rem; }
+@media (max-width: 600px) { .dashboard-heading { flex-direction: column; } }
