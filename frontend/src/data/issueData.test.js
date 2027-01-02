@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createIssue, createReportHistory, validateIssue } from "./issueData.js";
+import { createIssue, createReportHistory, validateIssue, filterIssues, editIssue, canEditIssue } from "./issueData.js";
 import { sampleCitizen } from "./sampleUsers.js";
 
 const values = { title: "Broken streetlight", description: "It does not light the pavement.", location: "Main Road", categoryId: "2" };
@@ -25,4 +25,23 @@ test("rejects invalid titles, descriptions, locations and categories", () => {
         assert.notEqual(validateIssue({ ...values, ...invalid }), "");
     }
     assert.equal(validateIssue(values), "");
+});
+
+test("matches search, status and category together", () => {
+    const first = createIssue(values, [], sampleCitizen);
+    const second = { ...first, id: 2, title: "Waste", description: "Overflowing waste collection point", status: "ASSIGNED" };
+    assert.deepEqual(filterIssues([first, second], "  STREETLIGHT ", "REPORTED", "2"), [first]);
+    assert.deepEqual(filterIssues([first, second], "missing"), []);
+});
+
+test("edits only owned reported issues and preserves category and status", () => {
+    const issue = createIssue(values, [], sampleCitizen);
+    const changed = editIssue(issue, { ...values, title: "Updated streetlight", categoryId: "3" }, sampleCitizen);
+    assert.equal(changed.title, "Updated streetlight");
+    assert.equal(changed.category.id, 2);
+    assert.equal(changed.status, "REPORTED");
+    assert.equal(canEditIssue({ ...issue, status: "ASSIGNED" }, sampleCitizen), false);
+    assert.throws(() => editIssue({ ...issue, status: "ASSIGNED" }, values, sampleCitizen));
+    assert.throws(() => editIssue(issue, values, { id: 99 }));
+    assert.throws(() => editIssue(issue, { ...values, location: "abc" }, sampleCitizen));
 });
