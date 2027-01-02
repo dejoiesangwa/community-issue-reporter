@@ -1,0 +1,27 @@
+import { sampleCategories } from "./sampleCategories.js";
+
+export function validateIssue(values, editing = false) {
+    if (values.title.trim().length < 4) return "Enter a title of at least 4 characters.";
+    if (values.description.trim().length < 10) return "Enter a description of at least 10 characters.";
+    if (values.location.trim().length < (editing ? 4 : 3)) return "Enter a more specific location.";
+    if (!editing && !sampleCategories.some(category => category.id === Number(values.categoryId))) {
+        return "Select a valid category.";
+    }
+    return "";
+}
+
+export function createIssue(values, issues, user, date = new Date()) {
+    const error = validateIssue(values);
+    if (error) throw new Error(error);
+    return {
+        id: Math.max(0, ...issues.map(issue => issue.id)) + 1,
+        User: user,
+        title: values.title.trim(),
+        description: values.description.trim(),
+        location: values.location.trim(),
+        category: sampleCategories.find(category => category.id === Number(values.categoryId)),
+        dateReported: date.toISOString().slice(0, 10),
+        status: "REPORTED",
+        staff: null
+    };
+}
