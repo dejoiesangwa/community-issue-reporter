@@ -48,3 +48,14 @@ export function filterIssues(issues, search = "", status = "", categoryId = "") 
             && (!categoryId || issue.category.id === Number(categoryId));
     });
 }
+
+export function canEditIssue(issue, user) {
+    return issue.status === "REPORTED" && issue.User.id === user.id;
+}
+
+export function editIssue(issue, values, user) {
+    if (!canEditIssue(issue, user)) throw new Error("Only your reported issues can be edited.");
+    const error = validateIssue(values, true);
+    if (error) throw new Error(error);
+    return { ...issue, title: values.title.trim(), description: values.description.trim(), location: values.location.trim() };
+}
