@@ -25,3 +25,16 @@ export function createIssue(values, issues, user, date = new Date()) {
         staff: null
     };
 }
+
+export function createReportHistory(issue, history, user, date = new Date()) {
+    return {
+        id: Math.max(0, ...history.map(entry => entry.id)) + 1,
+        issueId: issue.id,
+        oldStatus: null,
+        newStatus: "REPORTED",
+        changedById: user.id,
+        changedBy: user.firstName + " " + user.lastName,
+        dateUpdated: date.toISOString(),
+        resolution: null
+    };
+}
