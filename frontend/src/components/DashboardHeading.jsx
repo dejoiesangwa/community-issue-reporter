@@ -1,5 +1,3 @@
-import Button from "./Button.jsx";
-
 export default function DashboardHeading({ user }) {
     return <header className="dashboard-heading">
         <div>
@@ -7,6 +5,6 @@ export default function DashboardHeading({ user }) {
             <h1>Welcome, {user.firstName}</h1>
             <p>Here is what is happening with your community reports.</p>
         </div>
-        <div><Button disabled>+ Report an issue</Button><small className="dashboard-next">Report form coming next</small></div>
+        <a className="button button-primary" href="#/citizen/report">+ Report an issue</a>
     </header>;
 }
