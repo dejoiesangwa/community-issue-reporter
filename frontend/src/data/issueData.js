@@ -38,3 +38,13 @@ export function createReportHistory(issue, history, user, date = new Date()) {
         resolution: null
     };
 }
+
+export function filterIssues(issues, search = "", status = "", categoryId = "") {
+    const query = search.trim().toLowerCase();
+    return issues.filter(issue => {
+        const matchesSearch = [issue.title, issue.description, issue.location, issue.category.title]
+            .some(value => value.toLowerCase().includes(query));
+        return matchesSearch && (!status || issue.status === status)
+            && (!categoryId || issue.category.id === Number(categoryId));
+    });
+}
