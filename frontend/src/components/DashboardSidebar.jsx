@@ -1,12 +1,12 @@
 import Brand from "./Brand.jsx";
 
-export default function DashboardSidebar({ user }) {
+export default function DashboardSidebar({ user, activePage }) {
     return (
         <aside className="dashboard-sidebar">
             <a className="dashboard-brand" href="#/"><Brand /></a>
             <nav aria-label="Citizen navigation">
-                <a href="#/citizen" aria-current="page">Overview</a>
-                <button type="button" disabled>Report issue <small>Coming next</small></button>
+                <a href="#/citizen" aria-current={activePage === "overview" ? "page" : undefined}>Overview</a>
+                <a href="#/citizen/report" aria-current={activePage === "report" ? "page" : undefined}>Report issue</a>
                 <button type="button" disabled>My reports <small>Coming next</small></button>
             </nav>
             <div className="dashboard-sidebar-bottom">
