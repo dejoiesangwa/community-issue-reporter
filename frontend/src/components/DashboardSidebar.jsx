@@ -7,7 +7,7 @@ export default function DashboardSidebar({ user, activePage }) {
             <nav aria-label="Citizen navigation">
                 <a href="#/citizen" aria-current={activePage === "overview" ? "page" : undefined}>Overview</a>
                 <a href="#/citizen/report" aria-current={activePage === "report" ? "page" : undefined}>Report issue</a>
-                <button type="button" disabled>My reports <small>Coming next</small></button>
+                <a href="#/citizen/reports" aria-current={activePage === "reports" ? "page" : undefined}>My reports</a>
             </nav>
             <div className="dashboard-sidebar-bottom">
                 <p className="sidebar-help">Report issues with a clear description and location.</p>
