@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open the address displayed in the terminal. Use `npm run build` to check the production build and `node --test src/data/dashboardData.test.js` to test the dashboard data.
+Open the address displayed in the terminal. Use `npm run build` to check the production build and `node --test src/data/dashboardData.test.js src/data/issueData.test.js` to test the dashboard data.
 
 ## Project structure
 
@@ -32,8 +32,8 @@ The Spring Boot project remains in the repository root. Backend integration begi
 - [x] 4. Login and registration forms
 - [x] 5. Dashboard layout and navigation
 - [x] 6. Citizen dashboard
-- [ ] 7. Report issue page
-- [ ] 8. Citizen issue list, search, filter and edit
+- [x] 7. Report issue page
+- [x] 8. Citizen issue list, search, filter and edit
 - [ ] 9. Staff dashboard
 - [ ] 10. Admin dashboard
 - [ ] 11. Issue management and assignment
@@ -44,6 +44,6 @@ The Spring Boot project remains in the repository root. Backend integration begi
 - [ ] 16. Responsive design review
 - [ ] 17. Final frontend review
 
-Last completed daily steps: 5 and 6 (2027-01-01). Open #/citizen or follow the citizen dashboard preview link in the homepage footer. Counts and activity are calculated from sample records. Report creation and the full report list become available in steps 7 and 8. Authentication remains a frontend form preview.
+Last completed daily steps: 7 and 8 (2027-01-02). Open #/citizen, #/citizen/report or #/citizen/reports. New reports, edits, filters and dashboard counts use React state. Sample changes reset when the browser reloads. Editing is limited to the citizen's REPORTED issues and leaves the category unchanged, matching the backend request.
 
-Next: report issue page and citizen issue list, search, filter and edit.
+Next: staff and admin dashboards.

@@ -11,7 +11,7 @@ The project was built as a full-stack learning project to explore how a Spring B
 - Citizen, staff and administrator workflows.
 - Category management and issue comments.
 - Status history showing who changed an issue, when and what the resolution was.
-- A responsive React interface with role-based dashboards under development.
+- A responsive React interface with a citizen dashboard, report creation, search, filters and editing using sample data. Staff and admin dashboards are under development.
 
 The backend currently exposes 22 REST endpoints. The frontend uses sample data while its pages and interactions are being completed. Connecting the React interface to the real API is the next development phase.
 
@@ -88,7 +88,7 @@ Frontend checks from the frontend directory:
 
 ```powershell
 npm run build
-node --test src/data/dashboardData.test.js
+node --test src/data/dashboardData.test.js src/data/issueData.test.js
 ```
 
 ## Development progress
