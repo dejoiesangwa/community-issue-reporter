@@ -1,0 +1,12 @@
+.issue-form-page { max-width: 850px; margin: 0 auto; }
+.issue-form-page > h1 { margin: 20px 0 8px; font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.issue-form-card { margin-top: 28px; padding: 32px; }
+.issue-form-card h2 { margin-bottom: 8px; font-size: 1.3rem; }
+.issue-form-card > p { margin-bottom: 24px; }
+.issue-form { display: grid; gap: 20px; }
+.issue-form .form-field textarea { min-height: 120px; }
+.issue-form-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; padding-top: 12px; }
+@media (max-width: 520px) {
+    .issue-form-card { padding: 20px; }
+    .issue-form-actions > * { flex: 1; }
+}
